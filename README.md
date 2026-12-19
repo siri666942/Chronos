@@ -50,7 +50,7 @@ Chronos 基于 `gym-trading-env` 构建历史市场回放环境，使用本地�
 
 Chronos 将 Anthropic 的 Dream 工作流引入金融研究场景，并扩展了对智能体能力环境的维护机制。
 
-研究参考：[The components of agent memory（Anthropic，2026-11-06）](https://www.anthropic.com/research/components-of-agent-memory) · [Effective context engineering for AI agents（Anthropic，2025-09-29）](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)。[路演文稿](docs/chronos-presentation.html) 中附有原文截图，并区分原始研究与本项目的扩展。
+研究参考：[The components of agent memory（Anthropic，2026-11-06）](https://www.anthropic.com/research/components-of-agent-memory) · [Effective context engineering for AI agents（Anthropic，2025-09-29）](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)。[路演文稿](docs/chronos-presentation.html) 中附有 Dreaming 原文截图与 Context Engineering 研究链接，并区分原始研究与本项目的扩展。
 
 ```mermaid
 flowchart TD

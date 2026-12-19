@@ -112,6 +112,32 @@ figcaption{font-size:18px;line-height:1.5;color:#6e6e65;margin-top:10px}
 .harness-evolve .note{margin-top:17px}
 .harness-evolve .note .tiny{font-size:17px}
 
+
+/* A concrete map from finance tasks to indexed Skill and Tool candidates. */
+.harness-intro .top{margin-bottom:15px}
+.harness-intro h2{margin-bottom:12px}
+.harness-intro .lead{font-size:25px;margin-bottom:15px}
+.harness-intro .harness-base{padding:14px 20px;grid-template-columns:278px 1fr;gap:18px}
+.harness-intro .base-name h3{font-size:35px;margin:2px 0 5px}
+.harness-intro .base-name p{font-size:17px}
+.harness-intro .base-extension>.label{margin-bottom:8px}
+.harness-intro .component h3{font-size:26px;margin-bottom:5px}
+.harness-intro .component p{font-size:18px;line-height:1.25;margin-bottom:3px}
+.harness-intro .component .tiny{font-size:16px}
+.finance-pool{margin-top:17px}
+.finance-pool-head{display:flex;align-items:baseline;justify-content:space-between;gap:22px;padding-bottom:9px;border-bottom:2px solid #a9a69a}
+.finance-pool-head h3{font-size:28px;line-height:1.25;letter-spacing:-.3px;margin:0}
+.finance-pool-head span{font-size:17px;color:var(--muted)}
+.finance-table{display:grid;grid-template-columns:235px minmax(0,1fr) minmax(0,1fr);column-gap:21px}
+.ft-head{font-size:16px;color:#985036;font-weight:700;letter-spacing:.4px;padding:9px 0 7px;border-bottom:1px solid var(--line)}
+.ft-task,.ft-cell{font-size:19px;line-height:1.3;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.ft-task b,.ft-task span{display:block}
+.ft-task b{color:var(--ink);font-size:22px}
+.ft-cell b{color:var(--ink)}
+.ft-task span,.ft-cell span{display:block;color:#66685f;font-size:15px;line-height:1.25;margin-top:4px;overflow-wrap:anywhere}
+.finance-takeaway{font-size:21px;line-height:1.4;color:var(--accent);margin-top:13px}
+.harness-intro .source{font-size:15px;line-height:1.35}
+
 </style></head><body>
 <div class="viewport"><main class="deck" id="deck">
 <section class="slide cover">
@@ -172,8 +198,18 @@ figcaption{font-size:18px;line-height:1.5;color:#6e6e65;margin-top:10px}
 <h2>如果经验能演化，<span class="accent">工具箱为什么不能？</span></h2>
 <p class="lead">成熟的通用 Agent Harness 已经存在。我们复用它，而不是重新造一个 Agent。</p>
 <div class="harness-base"><div class="base-name"><span class="label">复用通用 Harness</span><h3>Pi / Codex</h3><p>模型会话 · 工具调用 · 文件系统</p></div><div class="base-extension"><span class="label">可配置的工作环境</span><div class="harness-components"><div class="component"><h3>Prompt</h3><p>任务目标与行为约束</p></div><div class="component"><h3>Skill</h3><p>专业工作规范：怎么做</p><span class="tiny">如财务分析、风险检查</span></div><div class="component"><h3>Tool / MCP</h3><p>可调用能力：能做什么</p><span class="tiny">如指标、估值、回测计算</span></div></div></div></div>
-<div class="resource-band"><div class="resource-heading"><div class="label">不是从零开始</div><h3>开源金融能力资源池</h3><p>7 个开源仓库 · <strong>139 个 Skill 目录</strong> · <strong>15 个 Tool 候选条目</strong></p></div><div class="resource-names"><span>Anthropic financial-services</span><span>ai-hedge-fund</span><span>TradingAgents / CN</span><span>dexter</span><span>daily_stock_analysis</span><span>claude-cookbooks</span></div></div>
-<div class="note">专业能力是我们的<strong>起点</strong>，不是最终方案。资源先索引、按需选择，不预先决定哪套策略、Skill 或 Tool 最适合当前任务。</div>
+
+<div class="finance-pool">
+<div class="finance-pool-head"><h3>不是从零开始：专业金融能力资源池</h3><span>7 个开源仓库 · 139 个 Skill 原始目录 · 15 个 Tool 候选条目</span></div>
+<div class="finance-table">
+<div class="ft-head">真实金融任务</div><div class="ft-head">Skill · 给 Agent 的专业工作规范</div><div class="ft-head">Tool · 可以复用的确定性计算</div>
+<div class="ft-task"><b>市场雷达</b><span>行情现在强还是弱？</span></div><div class="ft-cell"><b>技术分析</b> · 分析价格趋势、成交量与技术信号<span>TradingAgents · technical-analysis</span></div><div class="ft-cell"><b>技术指标</b> · 计算均线与其他指标<span>TradingAgents · indicators.ts</span></div>
+<div class="ft-task"><b>历史策略检验</b><span>过去的策略表现如何？</span></div><div class="ft-cell"><b>收益与绩效分析</b> · 比较历史收益、解释差异<span>financial-services · returns-analysis</span></div><div class="ft-cell"><b>回测引擎</b> · 按历史行情模拟策略结果<span>daily_stock_analysis · backtest_engine.py</span></div>
+<div class="ft-task"><b>风险与组合</b><span>仓位是不是过于集中？</span></div><div class="ft-cell"><b>风险评估与组合复核</b> · 检查风险敞口和持仓结构<span>TradingAgents · risk-assessment / portfolio-review</span></div><div class="ft-cell"><b>风险、相关性、组合优化</b> · 计算风险并分析分散化<span>TradingAgents · risk.ts / correlation.ts / optimize.ts</span></div>
+<div class="ft-task"><b>基本面估值</b><span>一家公司值多少钱？</span></div><div class="ft-cell"><b>DCF 估值</b> · 整理现金流与估值假设<span>financial-services · dcf-model</span></div><div class="ft-cell"><b>财务估值计算</b> · 根据假设计算估值结果<span>TradingAgents · valuation.ts</span></div>
+</div></div>
+<div class="finance-takeaway"><strong>专业能力是起点，不是最终方案。</strong> 候选资源不全部注册，Dream 根据实践选择、组合与演化。</div>
+
 <div class="source"><a href="https://github.com/siri666942/Chronos/blob/main/resources/INDEX.md" target="_blank">开源资源索引</a> · <a href="https://github.com/siri666942/Chronos/blob/main/resources/SOURCES.json" target="_blank">固定来源与统计</a> · <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank">Anthropic · Context Engineering</a> · 资源为候选，未全部注册；本项目实验使用 Pi。</div>
 </section>
 <section class="slide harness-evolve">

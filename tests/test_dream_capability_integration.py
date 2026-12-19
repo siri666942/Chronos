@@ -10,6 +10,7 @@ from src.capability_store import CapabilityCurator, CapabilityStore, file_manife
 from src.dream_runtime import LocalDreamRunner
 from src.session_logs import new_trading_session
 from tests import test_capability_iteration as capability_fixture
+from tests.test_memory_visibility import _session_folder
 
 ROOT = capability_fixture.ROOT
 skill_operation = capability_fixture.skill_operation
@@ -236,8 +237,6 @@ class DreamCapabilityIntegration(unittest.TestCase):
         self.assertTrue(workspace_doc.is_file())
 
     def test_single_dream_promotes_memory_and_capability_without_order_regression(self) -> None:
-        from tests.test_memory_visibility import _session_folder
-
         _session_folder(
             self.root, "s-test", as_of="2026-08-05", settled="2026-08-06"
         )
@@ -360,6 +359,205 @@ class DreamCapabilityIntegration(unittest.TestCase):
 
         self.assertEqual(self.runner.run_dream()["status"], "no_pending")
         self.assertTrue((self.root / "workspace/skills/return-check/SKILL.md").is_file())
+
+    def test_invalid_capability_candidate_preserves_validated_memory(self) -> None:
+        _session_folder(self.root, "s-reject", as_of="2026-08-05", settled="2026-08-06")
+        transcript = self.session_dir / "transcript.txt"
+        transcript.write_text(
+            "SESSION s-reject: repeated return calculation\n", encoding="utf-8"
+        )
+        (self.session_dir / "meta.json").write_text(
+            json.dumps(
+                {
+                    "session_id": "s-reject",
+                    "status": "finished",
+                    "transcript_file": "transcript.txt",
+                    "as_of_date": "2026-08-05",
+                }
+            ),
+            encoding="utf-8",
+        )
+        episode = (
+            "---\nname: episode-s-reject\n"
+            "description: Observed calculation in s-reject.\n---\n\n"
+            "# Episode\n\nSource session s-reject settled on 2026-08-06.\n"
+        )
+        rejected_plan = {
+            "actions": {"inspected": ["existing-skills.md"], "no_change_reason": None},
+            "operations": [
+                {
+                    "op": "create",
+                    "path": "skills/bad/SKILL.md",
+                    "content": "not a valid skill",
+                    "reason": "Deliberately invalid ordinary candidate",
+                    "origin": "independent-generation",
+                }
+            ],
+        }
+
+        def fake_run(command, task, cwd, timeout, native_dir):
+            if task.startswith("Analyze the single transcript"):
+                memory = cwd / "memory"
+                (memory / "episode-s-reject.md").write_text(episode, encoding="utf-8")
+                index = memory / "_index.md"
+                index.write_text(
+                    index.read_text(encoding="utf-8").rstrip()
+                    + "\n- [[episode-s-reject]]\n",
+                    encoding="utf-8",
+                )
+                output = '{"summary":"Analyzed s-reject and recorded calculation."}'
+            elif task.startswith("FILE-MAINTENANCE TASK"):
+                entries = sum(
+                    1
+                    for line in (cwd / "memory/_index.md").read_text(encoding="utf-8").splitlines()
+                    if line.strip().startswith("- [[")
+                )
+                output = json.dumps({"index_entries": entries, "changes": ["verified index"]})
+            else:
+                output = json.dumps(rejected_plan)
+            return (mock.Mock(returncode=0, stdout=output, stderr=""), output, [])
+
+        with mock.patch.object(LocalDreamRunner, "_run_pi_audited", side_effect=fake_run):
+            result = self.runner.run_dream(label="dream-reject-candidate")
+        self.assertEqual(result["status"], "complete")
+        self.assertTrue(result["capability_rejected"])
+        self.assertTrue(result["live_workspace_preserved"])
+        run = json.loads(
+            (self.runner.runs_root / "dream-reject-candidate" / "run.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertTrue(run["valid"])
+        self.assertEqual(
+            (self.root / "memory/current/episode-s-reject.md").read_text(encoding="utf-8"),
+            episode,
+        )
+        self.assertTrue(
+            (self.runner.runs_root / "dream-reject-candidate/capability-rejected.json").is_file()
+        )
+        self.assertFalse((self.root / "workspace/skills/bad/SKILL.md").exists())
+        self.assertEqual(CapabilityStore(self.root).version_id(), "v0000")
+
+    def test_invalid_curator_output_preserves_memory(self) -> None:
+        _session_folder(self.root, "s-soft", as_of="2026-08-05", settled="2026-08-06")
+        transcript = self.session_dir / "transcript.txt"
+        transcript.write_text("SESSION s-soft: reviewed calculation\n", encoding="utf-8")
+        (self.session_dir / "meta.json").write_text(
+            json.dumps(
+                {
+                    "session_id": "s-soft",
+                    "status": "finished",
+                    "transcript_file": "transcript.txt",
+                    "as_of_date": "2026-08-05",
+                }
+            ),
+            encoding="utf-8",
+        )
+        episode = (
+            "---\nname: episode-s-soft\n"
+            "description: Observed calculation in s-soft.\n---\n\n"
+            "# Episode\n\nSource session s-soft settled on 2026-08-06.\n"
+        )
+
+        def fake_run(command, task, cwd, timeout, native_dir):
+            if task.startswith("Analyze the single transcript"):
+                (cwd / "memory/episode-s-soft.md").write_text(episode, encoding="utf-8")
+                index = cwd / "memory/_index.md"
+                index.write_text(
+                    index.read_text(encoding="utf-8").rstrip()
+                    + "\n- [[episode-s-soft]]\n",
+                    encoding="utf-8",
+                )
+                output = '{"summary":"Analyzed s-soft."}'
+            elif task.startswith("FILE-MAINTENANCE TASK"):
+                entries = sum(
+                    1
+                    for line in (cwd / "memory/_index.md").read_text(encoding="utf-8").splitlines()
+                    if line.strip().startswith("- [[")
+                )
+                output = json.dumps({"index_entries": entries, "changes": ["reviewed"]})
+            else:
+                output = "not the required JSON plan"
+            return (mock.Mock(returncode=0, stdout=output, stderr=""), output, [])
+
+        with mock.patch.object(
+            LocalDreamRunner, "_run_pi_audited", side_effect=fake_run
+        ), mock.patch.object(
+            LocalDreamRunner, "_format_correction", return_value=(None, {})
+        ), mock.patch.object(
+            LocalDreamRunner, "_structured_output_adapter", return_value=(None, {})
+        ):
+            result = self.runner.run_dream(label="dream-soft-curator-failure")
+        self.assertEqual(result["status"], "complete")
+        self.assertTrue(result["capability_rejected"])
+        self.assertTrue((self.root / "memory/current/episode-s-soft.md").is_file())
+        self.assertTrue(
+            (self.runner.runs_root / "dream-soft-curator-failure/capability-rejected.json").is_file()
+        )
+
+    def test_security_audit_failure_fails_closed(self) -> None:
+        _session_folder(self.root, "s-secure", as_of="2026-08-05", settled="2026-08-06")
+        transcript = self.session_dir / "transcript.txt"
+        transcript.write_text("SESSION s-secure: reviewed calculation\n", encoding="utf-8")
+        (self.session_dir / "meta.json").write_text(
+            json.dumps(
+                {
+                    "session_id": "s-secure",
+                    "status": "finished",
+                    "transcript_file": "transcript.txt",
+                    "as_of_date": "2026-08-05",
+                }
+            ),
+            encoding="utf-8",
+        )
+        episode = (
+            "---\nname: episode-s-secure\n"
+            "description: Observed calculation in s-secure.\n---\n\n"
+            "# Episode\n\nSource session s-secure settled on 2026-08-06.\n"
+        )
+
+        def fake_run(command, task, cwd, timeout, native_dir):
+            if task.startswith("Analyze the single transcript"):
+                (cwd / "memory/episode-s-secure.md").write_text(episode, encoding="utf-8")
+                index = cwd / "memory/_index.md"
+                index.write_text(
+                    index.read_text(encoding="utf-8").rstrip()
+                    + "\n- [[episode-s-secure]]\n",
+                    encoding="utf-8",
+                )
+                output = '{"summary":"Analyzed s-secure."}'
+            elif task.startswith("FILE-MAINTENANCE TASK"):
+                entries = sum(
+                    1
+                    for line in (cwd / "memory/_index.md").read_text(encoding="utf-8").splitlines()
+                    if line.strip().startswith("- [[")
+                )
+                output = json.dumps({"index_entries": entries, "changes": ["reviewed"]})
+            else:
+                output = json.dumps(
+                    {
+                        "actions": {"inspected": [], "no_change_reason": "No changes."},
+                        "operations": [],
+                    }
+                )
+            return (mock.Mock(returncode=0, stdout=output, stderr=""), output, [])
+
+        with mock.patch.object(
+            LocalDreamRunner, "_run_pi_audited", side_effect=fake_run
+        ), mock.patch.object(
+            __import__("src.dream_runtime", fromlist=["_audit_pi_session"]),
+            "_audit_pi_session",
+            side_effect=[["tool outside allowlist: bash"], []],
+        ):
+            with self.assertRaises(RuntimeError):
+                self.runner.run_dream(label="dream-security-failure")
+        self.assertFalse((self.root / "memory/current/episode-s-secure.md").exists())
+        run = json.loads(
+            (self.runner.runs_root / "dream-security-failure" / "run.json").read_text(
+                encoding="utf-8"
+            )
+        )
+        self.assertEqual(run["status"], "failed")
 
 
 if __name__ == "__main__":

@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -13,19 +12,11 @@ if str(ROOT) not in sys.path:
 from src.dream_runtime import LocalDreamRunner  # noqa: E402
 
 
-def _default_provider() -> str | None:
-    return os.environ.get("HACKFLOWS_PI_PROVIDER") or "magpie"
-
-
-def _default_model() -> str | None:
-    return os.environ.get("HACKFLOWS_PI_MODEL") or "ksxc/deepseek-v4.1-flash-1214"
-
-
 def main() -> int:
     parser = argparse.ArgumentParser(description="Local serial Dream workflow")
     parser.add_argument("--root", default=str(ROOT), help="project root containing memory/ and sessions/")
-    parser.add_argument("--provider", default=_default_provider())
-    parser.add_argument("--model", default=_default_model())
+    parser.add_argument("--provider", default=None)
+    parser.add_argument("--model", default=None)
     parser.add_argument("--timeout", type=int, default=240)
     parser.add_argument("--status", action="store_true", help="show pending session count and memory index")
     parser.add_argument("--show-index", action="store_true", help="print memory/current/_index.md")

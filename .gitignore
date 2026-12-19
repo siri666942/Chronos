@@ -28,5 +28,6 @@ results/**
 !results/astudio-validation/REPORT.md
 
 # Local tooling
+config/pi.toml
 .DS_Store
 Thumbs.db

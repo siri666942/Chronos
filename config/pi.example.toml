@@ -1,0 +1,8 @@
+# Optional local Pi settings. Copy to config/pi.toml; that file is ignored.
+# Command-line --provider/--model and HACKFLOWS_* environment variables override these.
+[pi]
+launcher = "pi"
+node = "node"
+provider = "your-provider"
+model = "your-model"
+timeout = 240

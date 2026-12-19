@@ -95,7 +95,7 @@ def main() -> int:
             created_at=str(episode.get("timestamp") or utc_now()),
             model=json.loads(
                 (episodes_path.parent / "metadata.json").read_text(encoding="utf-8")
-            ).get("model", "ksxc/deepseek-v4.1-flash-1214"),
+            ).get("model"),
             events=events,
             notes=notes,
             meta={

@@ -45,6 +45,11 @@ class LocalMarket:
         )
         frame["close"] = pd.to_numeric(frame["close"], errors="raise")
         frame["feature_close"] = _feature(frame["close"].to_numpy())
+        if len(frame) <= history_size:
+            raise ValueError(
+                f"historical data has {len(frame)} rows; need more than "
+                f"history_size ({history_size}) rows"
+            )
         self.symbol = symbol
         self.history_size = history_size
         self._start_date = start_date

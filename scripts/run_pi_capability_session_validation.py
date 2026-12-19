@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -16,8 +15,6 @@ from src.session_logs import events_from_pi_event_stream, new_trading_session  #
 
 
 def main() -> int:
-    provider = os.environ.get("HACKFLOWS_PI_PROVIDER") or "magpie"
-    model = os.environ.get("HACKFLOWS_PI_MODEL") or "ksxc/deepseek-v4.1-flash-1214"
     output_root = ROOT / "results" / "capability-iteration-validation"
     output_root.mkdir(parents=True, exist_ok=True)
     project = output_root / "session-project-5"
@@ -81,11 +78,9 @@ def main() -> int:
     record = curator.publish(source_sessions=["validation-session"])
     session_id, session_dir, workspace = new_trading_session(project)
     agent = PiAgent(
-        provider=provider,
-        model=model,
+        project_root=project,
         timeout=240,
         cwd=workspace,
-        project_root=project,
         workspace=workspace,
         session_dir=session_dir,
     )
@@ -130,7 +125,7 @@ def main() -> int:
     evidence = {
         "session_id": session_id,
         "backend": "pi",
-        "model": model,
+        "model": agent.model,
         "capability_change": record.get("change_id") if record else None,
         "exit_code": agent_result.exit_code,
         "parsed": agent_result.parsed,

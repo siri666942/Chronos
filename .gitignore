@@ -54,5 +54,7 @@ results/**
 
 # Local tooling
 config/pi.toml
+config/tokenpay.env
+.env
 .DS_Store
 Thumbs.db

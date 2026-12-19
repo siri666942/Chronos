@@ -28,6 +28,7 @@ from .session_logs import (
     register_session,
     utc_now,
 )
+from .tokenpay import FallbackAgent, TokenDanceProvider
 
 
 def _now() -> str:
@@ -166,6 +167,9 @@ class Experiment:
                 encoding="utf-8",
             )
         self.dream_runner: LocalDreamRunner | None = None
+        self.tokenpay_provider = (
+            TokenDanceProvider.from_env() if isinstance(agent, PiAgent) else None
+        )
         if dream_enabled and dream_mode != "off" and not use_builtin_mock:
             self.dream_runner = LocalDreamRunner(
                 self.project_root,
@@ -325,7 +329,7 @@ class Experiment:
     def _prepare_trading_agent(self, workspace: Path, session_dir: Path) -> Agent:
         if not isinstance(self.agent, PiAgent):
             return self.agent
-        return PiAgent(
+        primary = PiAgent(
             provider=self.agent.provider,
             model=self.agent.model,
             timeout=self.agent.timeout,
@@ -335,6 +339,9 @@ class Experiment:
             session_dir=session_dir,
             memory_enabled=(not self.legacy_mode and self.dream_mode != "off"),
         )
+        if self.tokenpay_provider is not None:
+            return FallbackAgent(primary, self.tokenpay_provider)
+        return primary
 
     def _event_snapshot(self) -> list[dict[str, Any]]:
         # The program records the stable input and the actual environment outcome,
@@ -501,7 +508,8 @@ class Experiment:
                 allow_fallback=False,
                 agent=trading_agent,
             )
-            if self.agent.name == "pi" and (result.exit_code != 0 or not {"target_position", "reason"}.issubset(result.parsed)):
+            fallback_reason = fallback_reason or result.fallback_reason
+            if result.backend == "pi" and (result.exit_code != 0 or not {"target_position", "reason"}.issubset(result.parsed)):
                 # Pi can end a valid tool-using session with prose instead of the
                 # requested JSON. Run one tool-free format-only correction call,
                 # then keep the original tool transcript and raw output as evidence.
@@ -529,7 +537,12 @@ class Experiment:
             # the session directory after the process has completed; looking
             # earlier can miss the file and make the program synthesize a
             # transcript without the real tool trace.
-            native_log = native_trading_log(session_dir) if self.agent.name == "pi" else None
+            actual_backend = result.backend
+            native_log = (
+                native_trading_log(session_dir)
+                if self.agent.name == "pi" and actual_backend == "pi"
+                else None
+            )
             parsed = result.parsed
             try:
                 requested_target = float(parsed.get("target_position"))
@@ -555,13 +568,12 @@ class Experiment:
                 "terminated": step["terminated"],
                 "truncated": step["truncated"],
             }
-            actual_backend = result.backend
             event_stream = session_dir / "pi-events.jsonl"
-            if self.agent.name == "pi" and event_stream.is_file():
+            if self.agent.name == "pi" and actual_backend == "pi" and event_stream.is_file():
                 native_events = events_from_pi_event_stream(event_stream)
             else:
                 native_events = events_from_pi_jsonl(native_log) if native_log and native_log.is_file() else []
-            live_pi = self.agent.name == "pi" and bool(native_events)
+            live_pi = actual_backend == "pi" and self.agent.name == "pi" and bool(native_events)
             session_events = (
                 native_events
                 if live_pi
@@ -588,13 +600,32 @@ class Experiment:
                 if isinstance(self.agent, MockAgent)
                 else []
             )
+            if actual_backend == "tokendance":
+                notes = [
+                    "Optional stateless TokenDance fallback answered after a transient primary "
+                    "invocation failure. The primary provider's failed invocation is not "
+                    "presented as a Pi tool trace; this record contains the original prompt, "
+                    "the fallback's raw response, and the program execution result."
+                ]
+            actual_model = (
+                None
+                if actual_backend == "mock"
+                else getattr(result, "model", None)
+                or getattr(trading_agent, "model", None)
+            )
             frozen = register_session(
                 self.project_root,
                 session_id,
                 title=f"{self.symbol} historical decision #{decision_number:03d} on {before['date']}",
-                agent_name="mock-rule-fallback" if actual_backend == "mock" else "historical-market-pi",
+                agent_name=(
+                    "mock-rule-fallback"
+                    if actual_backend == "mock"
+                    else "historical-market-tokendance"
+                    if actual_backend == "tokendance"
+                    else "historical-market-pi"
+                ),
                 created_at=session_start,
-                model=None if actual_backend == "mock" else getattr(trading_agent, "model", None),
+                model=actual_model,
                 events=session_events,
                 notes=notes,
                 meta={
@@ -609,6 +640,7 @@ class Experiment:
                     "requested_backend": self.agent.name,
                     "fallback_reason": fallback_reason,
                     "actual_decision_backend": actual_backend,
+                    "actual_model": actual_model,
                     "format_correction": correction_source,
                     "live_compilation": live_pi,
                     "memory_mode": self._memory_prompt(),

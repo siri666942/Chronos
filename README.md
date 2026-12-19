@@ -158,8 +158,8 @@ canonical examples are:
 - **A Studio integration** — `results/astudio-validation/REPORT.md`: MCP stdio proof,
   configuration parsing, and the honest boundary that AStudio model-side tool calls were
   not verified end to end.
-- **Regression tests** — `results/integration-final-unittest.txt`: 57 tests passing on the
-  current merged code.
+- **Regression tests** — `python -m unittest discover -s tests`: 81 offline tests passing
+  on the current merged code (the earlier 57-test log is retained as a dated record).
 
 All of these are raw records, not summaries. The small sample (AAPL, a single historical
 event) is explicitly **not** evidence of a trading edge.
@@ -183,6 +183,26 @@ The verified scope is deliberately limited:
 
 These facts are kept separate. MCP protocol testing is **not** proof of a successful
 AStudio model-side tool call, and this project does not claim that it is.
+
+Separately, A Studio Desktop with Spark-X2.6 was actually used to reorganize the final
+repository and delivery docs. That real development session is documented in
+[`docs/astudio-development-evidence.md`](docs/astudio-development-evidence.md); its raw
+records and screenshots are packaged with the final submission. It did not contain an
+`/init` record, so it does not satisfy that strict competition field by itself.
+
+## Optional TokenDance / TokenPay Fallback
+
+`src/tokenpay.py` is a small optional OpenAI-compatible backup for a Pi **decision** call
+that fails with a transient invocation error (timeout, disconnect, 408/429/5xx). It reuses
+the existing prompt and environment variables for credentials; it is skipped when no
+credentials are configured, and a successful default model call is unchanged. Every
+fallback result is recorded with its real backend/model. It is stateless and does not
+replace Pi tools, Memory access, capability editing, or Dream.
+
+This is **adapter implemented and Mock-tested, not a verified live TokenDance call**.
+The full TokenPay specialty (OAuth + PKCE, registered unique APP URL, and insufficient
+balance recharge-and-retry) is not implemented. Configuration and the exact evidence
+boundary are in [`docs/tokenpay.md`](docs/tokenpay.md).
 
 ## Quick Start
 

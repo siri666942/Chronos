@@ -194,7 +194,8 @@ knowable at or before its own simulated `as_of_date`.
   clamping, capability gating, and `--dream-mode off`.
 - `results/integration-memory-off-pi/` — a real Pi run with `dream_mode=off`, no memory
   directory, no Dream, and `memory_context.mode=disabled`.
-- `results/integration-final-unittest.txt` — 57 tests passing on the merged code.
+- Current merged regression baseline: **81 offline tests passing** (the
+  `results/integration-final-unittest.txt` artifact is a historical earlier 57-test log).
 
 **Proves.** The program-side time gating is implemented and regression-tested; a replay
 from an earlier date cannot load future memory or future capability versions.
@@ -228,6 +229,22 @@ parse the configuration.
 **Does not prove.** A successful AStudio model-side tool call. The native session reached
 the gateway but was rejected for authentication, so MCP protocol tests are not being
 reported as a full AStudio model integration.
+
+## 9. A Studio product-use evidence, separate from MCP validation
+
+The final repository/delivery cleanup was actually performed in A Studio Desktop with
+Spark-X2.6. See `docs/astudio-development-evidence.md`. The selected raw session proves
+real model responses and tool actions (read, shell, edit, write); it has **no `/init`
+record**. Do not conflate this real product-use evidence with a successful model-side MCP
+tool call or claim an `/init` that did not happen.
+
+## 10. Optional TokenDance / TokenPay backup
+
+`src/tokenpay.py` is a stateless, opt-in OpenAI-compatible decision fallback, Mock-tested
+in `tests/test_tokendance_fallback.py`; no valid credential or real TokenPay request was
+used. It does not implement OAuth, backend binding, recharge/retry, or demonstrated Token
+consumption. See `docs/tokenpay.md` for the official interface sources and the exact
+difference between an adapter and the specialty's three mandatory integrations.
 
 ## 9. Known negative evidence: full three-layer Dream is not yet stable
 

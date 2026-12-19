@@ -16,6 +16,8 @@ class AgentResult:
     parsed: dict
     command: list[str]
     exit_code: int
+    model: str | None = None
+    fallback_reason: str | None = None
 
 
 class Agent(Protocol):

@@ -1,0 +1,98 @@
+test_failed_candidate_cannot_damage_current_workspace (test_capability_iteration.CapabilityFixture.test_failed_candidate_cannot_damage_current_workspace) ... ok
+test_import_create_and_modify_skill (test_capability_iteration.CapabilityFixture.test_import_create_and_modify_skill) ... ok
+test_import_create_and_modify_tool (test_capability_iteration.CapabilityFixture.test_import_create_and_modify_tool) ... ok
+test_new_session_discovers_and_invokes_capabilities (test_capability_iteration.CapabilityFixture.test_new_session_discovers_and_invokes_capabilities) ... ok
+test_no_action_is_valid_and_does_not_create_version (test_capability_iteration.CapabilityFixture.test_no_action_is_valid_and_does_not_create_version) ... ok
+test_path_escape_reduction_and_unrelated_scope_are_rejected (test_capability_iteration.CapabilityFixture.test_path_escape_reduction_and_unrelated_scope_are_rejected) ... ok
+test_session_workspace_does_not_change_canonical_market_or_logs (test_capability_iteration.CapabilityFixture.test_session_workspace_does_not_change_canonical_market_or_logs) ... ok
+test_tool_manifest_rejects_unknown_fields (test_capability_iteration.CapabilityFixture.test_tool_manifest_rejects_unknown_fields) ... ok
+test_tool_policy_rejects_escape_primitives (test_capability_iteration.CapabilityFixture.test_tool_policy_rejects_escape_primitives) ... ok
+test_tool_tests_compare_floating_point_with_tolerance (test_capability_iteration.CapabilityFixture.test_tool_tests_compare_floating_point_with_tolerance) ... ok
+test_traceability_reports_reasons_sessions_source_and_hashes (test_capability_iteration.CapabilityFixture.test_traceability_reports_reasons_sessions_source_and_hashes) ... ok
+test_curator_cannot_read_project_outside_candidate (test_dream_capability_integration.DreamCapabilityIntegration.test_curator_cannot_read_project_outside_candidate) ... ok
+test_curator_no_change_leaves_version_and_workspace_unchanged (test_dream_capability_integration.DreamCapabilityIntegration.test_curator_no_change_leaves_version_and_workspace_unchanged) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp4dnj9cvq'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_curator_stage_calls_program_materializer_and_publishes (test_dream_capability_integration.DreamCapabilityIntegration.test_curator_stage_calls_program_materializer_and_publishes) ... C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmph39wqyzr'>
+  _warnings.warn(warn_message, ResourceWarning)
+ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpumek0bib'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_fail_closed_when_curator_output_is_not_a_valid_plan (test_dream_capability_integration.DreamCapabilityIntegration.test_fail_closed_when_curator_output_is_not_a_valid_plan) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp8n_thji8'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_first_dream_guard_allows_capability_store_initialization_file (test_dream_capability_integration.DreamCapabilityIntegration.test_first_dream_guard_allows_capability_store_initialization_file) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpcqdg6m4s'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_invalid_candidate_is_recorded_and_live_workspace_is_unchanged (test_dream_capability_integration.DreamCapabilityIntegration.test_invalid_candidate_is_recorded_and_live_workspace_is_unchanged) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp1xqy7u9b'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_protected_paths_are_restored_if_a_dream_subprocess_tampered (test_dream_capability_integration.DreamCapabilityIntegration.test_protected_paths_are_restored_if_a_dream_subprocess_tampered) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpa5725djn'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_single_dream_promotes_memory_and_capability_without_order_regression (test_dream_capability_integration.DreamCapabilityIntegration.test_single_dream_promotes_memory_and_capability_without_order_regression) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp5osk4thr'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_calls_are_journaled (test_mcp_server.McpServerTests.test_calls_are_journaled) ... ok
+test_dream_status_reuses_local_runner (test_mcp_server.McpServerTests.test_dream_status_reuses_local_runner) ... ok
+test_history_and_account_are_visible_at_start_date (test_mcp_server.McpServerTests.test_history_and_account_are_visible_at_start_date) ... ok
+test_invalid_position_and_future_history_are_rejected (test_mcp_server.McpServerTests.test_invalid_position_and_future_history_are_rejected) ... ok
+test_memory_access_uses_index_and_rejects_path_escape (test_mcp_server.McpServerTests.test_memory_access_uses_index_and_rejects_path_escape) ... ok
+test_run_dream_delegates_to_existing_runner (test_mcp_server.McpServerTests.test_run_dream_delegates_to_existing_runner) ... ok
+test_tool_catalog_contains_first_layer_capabilities (test_mcp_server.McpServerTests.test_tool_catalog_contains_first_layer_capabilities) ... ok
+test_trade_and_advance_use_existing_market_engine (test_mcp_server.McpServerTests.test_trade_and_advance_use_existing_market_engine) ... ok
+test_failed_candidate_cannot_damage_current_workspace (tests.test_capability_iteration.CapabilityFixture.test_failed_candidate_cannot_damage_current_workspace) ... ok
+test_import_create_and_modify_skill (tests.test_capability_iteration.CapabilityFixture.test_import_create_and_modify_skill) ... ok
+test_import_create_and_modify_tool (tests.test_capability_iteration.CapabilityFixture.test_import_create_and_modify_tool) ... ok
+test_new_session_discovers_and_invokes_capabilities (tests.test_capability_iteration.CapabilityFixture.test_new_session_discovers_and_invokes_capabilities) ... ok
+test_no_action_is_valid_and_does_not_create_version (tests.test_capability_iteration.CapabilityFixture.test_no_action_is_valid_and_does_not_create_version) ... ok
+test_path_escape_reduction_and_unrelated_scope_are_rejected (tests.test_capability_iteration.CapabilityFixture.test_path_escape_reduction_and_unrelated_scope_are_rejected) ... ok
+test_session_workspace_does_not_change_canonical_market_or_logs (tests.test_capability_iteration.CapabilityFixture.test_session_workspace_does_not_change_canonical_market_or_logs) ... ok
+test_tool_manifest_rejects_unknown_fields (tests.test_capability_iteration.CapabilityFixture.test_tool_manifest_rejects_unknown_fields) ... ok
+test_tool_policy_rejects_escape_primitives (tests.test_capability_iteration.CapabilityFixture.test_tool_policy_rejects_escape_primitives) ... ok
+test_tool_tests_compare_floating_point_with_tolerance (tests.test_capability_iteration.CapabilityFixture.test_tool_tests_compare_floating_point_with_tolerance) ... ok
+test_traceability_reports_reasons_sessions_source_and_hashes (tests.test_capability_iteration.CapabilityFixture.test_traceability_reports_reasons_sessions_source_and_hashes) ... ok
+test_earlier_session_uses_previous_capability_snapshot (test_memory_visibility.CapabilityVisibilityTests.test_earlier_session_uses_previous_capability_snapshot) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpuqd07c2_'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_future_capability_is_not_mounted_on_earlier_replay (test_memory_visibility.CapabilityVisibilityTests.test_future_capability_is_not_mounted_on_earlier_replay) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpun501pqr'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_completed_dream_is_derived_from_run_and_snapshot_without_a_hook (test_memory_visibility.DreamDerivedVisibilityTests.test_completed_dream_is_derived_from_run_and_snapshot_without_a_hook) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpz93fp9_t'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_default_dream_enabled_false_still_mounts_memory_without_dream (test_memory_visibility.DreamOffTests.test_default_dream_enabled_false_still_mounts_memory_without_dream) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp21_xw1jz'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_dream_mode_off_mounts_no_memory_and_starts_no_dream (test_memory_visibility.DreamOffTests.test_dream_mode_off_mounts_no_memory_and_starts_no_dream) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp_9wyg1e9'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_dream_mode_off_run_never_records_dream_or_leaks_memory (test_memory_visibility.DreamOffTests.test_dream_mode_off_run_never_records_dream_or_leaks_memory) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp1qtmg6bo'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_dream_off_keeps_timed_capabilities_and_reports_them (test_memory_visibility.DreamOffTests.test_dream_off_keeps_timed_capabilities_and_reports_them) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpslfofj27'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_dream_off_pi_system_prompt_forbids_memory (test_memory_visibility.DreamOffTests.test_dream_off_pi_system_prompt_forbids_memory) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpkvee7d_t'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_normal_run_mounts_only_visible_memory (test_memory_visibility.DreamOffTests.test_normal_run_mounts_only_visible_memory) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpq0fy349u'>
+  _warnings.warn(warn_message, ResourceWarning)
+test_mcp_memory_reads_historical_snapshot_after_later_dream (test_memory_visibility.McpVisibilityTests.test_mcp_memory_reads_historical_snapshot_after_later_dream) ... ok
+test_bootstrap_recovers_dates_from_existing_runs (test_memory_visibility.MemoryTimelineTests.test_bootstrap_recovers_dates_from_existing_runs) ... ok
+test_memory_filtered_by_simulation_date (test_memory_visibility.MemoryTimelineTests.test_memory_filtered_by_simulation_date) ... ok
+test_nested_memory_file_is_materialized (test_memory_visibility.MemoryTimelineTests.test_nested_memory_file_is_materialized) ... ok
+test_newer_version_not_pulled_back_by_older_name (test_memory_visibility.MemoryTimelineTests.test_newer_version_not_pulled_back_by_older_name) ... ok
+test_record_dream_dates_never_go_backwards (test_memory_visibility.MemoryTimelineTests.test_record_dream_dates_never_go_backwards) ... ok
+test_replay_earlier_date_after_dream_cannot_see_future_settlement (test_memory_visibility.MemoryTimelineTests.test_replay_earlier_date_after_dream_cannot_see_future_settlement) ... ok
+test_same_effective_date_keeps_latest_real_promotion (test_memory_visibility.MemoryTimelineTests.test_same_effective_date_keeps_latest_real_promotion) ... ok
+test_session_known_date_uses_settlement_not_decision_date (test_memory_visibility.MemoryTimelineTests.test_session_known_date_uses_settlement_not_decision_date) ... ok
+test_restart_from_earlier_date_session_dir_has_no_future_memory (test_memory_visibility.ReplayIsolationTests.test_restart_from_earlier_date_session_dir_has_no_future_memory) ... ok
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpnsnq9uon'>
+  _warnings.warn(warn_message, ResourceWarning)
+
+----------------------------------------------------------------------
+Ran 57 tests in 27.701s
+
+OK

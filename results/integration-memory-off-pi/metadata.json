@@ -1,0 +1,13 @@
+{
+  "started_at": "2026-12-19T04:13:50.303069+00:00",
+  "symbol": "AAPL",
+  "csv_path": "C:\\Users\\KC\\Desktop\\hackflows\\data\\raw\\AAPL.csv",
+  "agent_requested": "pi",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dream_every": 0,
+  "decision_count": 1,
+  "dream_mode": "off",
+  "capability_workspace_version": null,
+  "start_date": "2026-07-31",
+  "project_root": "C:\\Users\\KC\\Desktop\\hackflows"
+}

@@ -1,0 +1,330 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-18T19:46:03.812472+00:00",
+  "stage": "collection_and_index_only",
+  "repositories": [
+    {
+      "name": "financial-services",
+      "url": "https://github.com/anthropics/financial-services",
+      "commit": "18162e3e891fc005e5e44523e392e73a1a202da8",
+      "license": "Apache-2.0",
+      "paths": {
+        "repository": "resources/repos/financial-services",
+        "license": [
+          "resources/repos/financial-services/LICENSE"
+        ],
+        "skills": [
+          "resources/skills/financial-services/plugins/agent-plugins/earnings-reviewer/skills/audit-xls",
+          "resources/skills/financial-services/plugins/agent-plugins/earnings-reviewer/skills/earnings-analysis",
+          "resources/skills/financial-services/plugins/agent-plugins/earnings-reviewer/skills/earnings-preview",
+          "resources/skills/financial-services/plugins/agent-plugins/earnings-reviewer/skills/model-update",
+          "resources/skills/financial-services/plugins/agent-plugins/earnings-reviewer/skills/morning-note",
+          "resources/skills/financial-services/plugins/agent-plugins/earnings-reviewer/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/gl-reconciler/skills/audit-xls",
+          "resources/skills/financial-services/plugins/agent-plugins/gl-reconciler/skills/break-trace",
+          "resources/skills/financial-services/plugins/agent-plugins/gl-reconciler/skills/gl-recon",
+          "resources/skills/financial-services/plugins/agent-plugins/gl-reconciler/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/kyc-screener/skills/kyc-doc-parse",
+          "resources/skills/financial-services/plugins/agent-plugins/kyc-screener/skills/kyc-rules",
+          "resources/skills/financial-services/plugins/agent-plugins/kyc-screener/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/market-researcher/skills/competitive-analysis",
+          "resources/skills/financial-services/plugins/agent-plugins/market-researcher/skills/comps-analysis",
+          "resources/skills/financial-services/plugins/agent-plugins/market-researcher/skills/idea-generation",
+          "resources/skills/financial-services/plugins/agent-plugins/market-researcher/skills/pptx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/market-researcher/skills/sector-overview",
+          "resources/skills/financial-services/plugins/agent-plugins/meeting-prep-agent/skills/client-report",
+          "resources/skills/financial-services/plugins/agent-plugins/meeting-prep-agent/skills/client-review",
+          "resources/skills/financial-services/plugins/agent-plugins/meeting-prep-agent/skills/investment-proposal",
+          "resources/skills/financial-services/plugins/agent-plugins/meeting-prep-agent/skills/pptx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/model-builder/skills/3-statement-model",
+          "resources/skills/financial-services/plugins/agent-plugins/model-builder/skills/audit-xls",
+          "resources/skills/financial-services/plugins/agent-plugins/model-builder/skills/comps-analysis",
+          "resources/skills/financial-services/plugins/agent-plugins/model-builder/skills/dcf-model",
+          "resources/skills/financial-services/plugins/agent-plugins/model-builder/skills/lbo-model",
+          "resources/skills/financial-services/plugins/agent-plugins/model-builder/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/month-end-closer/skills/accrual-schedule",
+          "resources/skills/financial-services/plugins/agent-plugins/month-end-closer/skills/audit-xls",
+          "resources/skills/financial-services/plugins/agent-plugins/month-end-closer/skills/roll-forward",
+          "resources/skills/financial-services/plugins/agent-plugins/month-end-closer/skills/variance-commentary",
+          "resources/skills/financial-services/plugins/agent-plugins/month-end-closer/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/3-statement-model",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/audit-xls",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/comps-analysis",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/dcf-model",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/deck-refresh",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/ib-check-deck",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/lbo-model",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/pitch-deck",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/pptx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/sector-overview",
+          "resources/skills/financial-services/plugins/agent-plugins/pitch-agent/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/statement-auditor/skills/audit-xls",
+          "resources/skills/financial-services/plugins/agent-plugins/statement-auditor/skills/nav-tieout",
+          "resources/skills/financial-services/plugins/agent-plugins/statement-auditor/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/agent-plugins/valuation-reviewer/skills/ic-memo",
+          "resources/skills/financial-services/plugins/agent-plugins/valuation-reviewer/skills/portfolio-monitoring",
+          "resources/skills/financial-services/plugins/agent-plugins/valuation-reviewer/skills/returns-analysis",
+          "resources/skills/financial-services/plugins/agent-plugins/valuation-reviewer/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/partner-built/lseg/skills/bond-futures-basis",
+          "resources/skills/financial-services/plugins/partner-built/lseg/skills/bond-relative-value",
+          "resources/skills/financial-services/plugins/partner-built/lseg/skills/equity-research",
+          "resources/skills/financial-services/plugins/partner-built/lseg/skills/fixed-income-portfolio",
+          "resources/skills/financial-services/plugins/partner-built/lseg/skills/fx-carry-trade",
+          "resources/skills/financial-services/plugins/partner-built/lseg/skills/macro-rates-monitor",
+          "resources/skills/financial-services/plugins/partner-built/lseg/skills/option-vol-analysis",
+          "resources/skills/financial-services/plugins/partner-built/lseg/skills/swap-curve-strategy",
+          "resources/skills/financial-services/plugins/partner-built/spglobal/skills/earnings-preview-beta",
+          "resources/skills/financial-services/plugins/partner-built/spglobal/skills/funding-digest",
+          "resources/skills/financial-services/plugins/partner-built/spglobal/skills/tear-sheet",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/catalyst-calendar",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/earnings-analysis",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/earnings-preview",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/idea-generation",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/initiating-coverage",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/model-update",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/morning-note",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/sector-overview",
+          "resources/skills/financial-services/plugins/vertical-plugins/equity-research/skills/thesis-tracker",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/3-statement-model",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/audit-xls",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/clean-data-xls",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/competitive-analysis",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/comps-analysis",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/dcf-model",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/deck-refresh",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/ib-check-deck",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/lbo-model",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/ppt-template-creator",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/pptx-author",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/skill-creator",
+          "resources/skills/financial-services/plugins/vertical-plugins/financial-analysis/skills/xlsx-author",
+          "resources/skills/financial-services/plugins/vertical-plugins/fund-admin/skills/accrual-schedule",
+          "resources/skills/financial-services/plugins/vertical-plugins/fund-admin/skills/break-trace",
+          "resources/skills/financial-services/plugins/vertical-plugins/fund-admin/skills/gl-recon",
+          "resources/skills/financial-services/plugins/vertical-plugins/fund-admin/skills/nav-tieout",
+          "resources/skills/financial-services/plugins/vertical-plugins/fund-admin/skills/roll-forward",
+          "resources/skills/financial-services/plugins/vertical-plugins/fund-admin/skills/variance-commentary",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/buyer-list",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/cim-builder",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/datapack-builder",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/deal-tracker",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/merger-model",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/pitch-deck",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/process-letter",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/strip-profile",
+          "resources/skills/financial-services/plugins/vertical-plugins/investment-banking/skills/teaser",
+          "resources/skills/financial-services/plugins/vertical-plugins/operations/skills/kyc-doc-parse",
+          "resources/skills/financial-services/plugins/vertical-plugins/operations/skills/kyc-rules",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/ai-readiness",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/dd-checklist",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/dd-meeting-prep",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/deal-screening",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/deal-sourcing",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/ic-memo",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/portfolio-monitoring",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/returns-analysis",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/unit-economics",
+          "resources/skills/financial-services/plugins/vertical-plugins/private-equity/skills/value-creation-plan"
+        ],
+        "tools": [
+          "resources/repos/financial-services/plugins/vertical-plugins/financial-analysis/skills/dcf-model/scripts/validate_dcf.py"
+        ]
+      },
+      "status": "complete",
+      "counts": {
+        "working_tree_files": 363,
+        "skills": 111,
+        "tools": 1
+      }
+    },
+    {
+      "name": "ai-hedge-fund",
+      "url": "https://github.com/virattt/ai-hedge-fund",
+      "commit": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+      "license": "MIT",
+      "paths": {
+        "repository": "resources/repos/ai-hedge-fund",
+        "license": [
+          "resources/repos/ai-hedge-fund/LICENSE"
+        ],
+        "skills": [],
+        "tools": [
+          "resources/repos/ai-hedge-fund/hedge_fund/backtesting/fund.py",
+          "resources/repos/ai-hedge-fund/hedge_fund/risk/limits.py"
+        ]
+      },
+      "status": "complete",
+      "counts": {
+        "working_tree_files": 151,
+        "skills": 0,
+        "tools": 2
+      }
+    },
+    {
+      "name": "TradingAgents",
+      "url": "https://github.com/TauricResearch/TradingAgents",
+      "commit": "1d94c9c3a81567987d56b14b093f98fa995b71cd",
+      "license": "Apache-2.0",
+      "paths": {
+        "repository": "resources/repos/TradingAgents",
+        "license": [
+          "resources/repos/TradingAgents/LICENSE"
+        ],
+        "skills": [
+          "resources/skills/TradingAgents/specs/skills/company-snapshot",
+          "resources/skills/TradingAgents/specs/skills/dcf-valuation",
+          "resources/skills/TradingAgents/specs/skills/earnings-preview",
+          "resources/skills/TradingAgents/specs/skills/earnings-review",
+          "resources/skills/TradingAgents/specs/skills/filing-review",
+          "resources/skills/TradingAgents/specs/skills/full-analysis",
+          "resources/skills/TradingAgents/specs/skills/macro-outlook",
+          "resources/skills/TradingAgents/specs/skills/market-brief",
+          "resources/skills/TradingAgents/specs/skills/performance-comparison",
+          "resources/skills/TradingAgents/specs/skills/portfolio-review",
+          "resources/skills/TradingAgents/specs/skills/relative-valuation",
+          "resources/skills/TradingAgents/specs/skills/risk-assessment",
+          "resources/skills/TradingAgents/specs/skills/scenario-analysis",
+          "resources/skills/TradingAgents/specs/skills/sector-review",
+          "resources/skills/TradingAgents/specs/skills/technical-analysis",
+          "resources/skills/TradingAgents/specs/skills/thesis-review"
+        ],
+        "tools": [
+          "resources/tools/TradingAgents/compute/indicators.ts",
+          "resources/tools/TradingAgents/compute/risk.ts",
+          "resources/tools/TradingAgents/compute/valuation.ts",
+          "resources/tools/TradingAgents/compute/portfolio.ts",
+          "resources/tools/TradingAgents/compute/correlation.ts",
+          "resources/tools/TradingAgents/compute/optimize.ts",
+          "resources/repos/TradingAgents/src/tools/indicators.ts"
+        ]
+      },
+      "status": "complete",
+      "counts": {
+        "working_tree_files": 236,
+        "skills": 16,
+        "tools": 7
+      }
+    },
+    {
+      "name": "TradingAgents-CN",
+      "url": "https://github.com/hsliuping/TradingAgents-CN",
+      "commit": "7f7afac61695d599edb7b579af004c236d940aa2",
+      "license": "Apache-2.0 + proprietary source-available (hybrid; see LICENSE)",
+      "paths": {
+        "repository": "resources/repos/TradingAgents-CN",
+        "license": [
+          "resources/repos/TradingAgents-CN/LICENSE"
+        ],
+        "skills": [
+          "resources/skills/TradingAgents-CN/skills/a-share-runtime-data-access",
+          "resources/skills/TradingAgents-CN/skills/ifind-repilot-finance-data-search",
+          "resources/skills/TradingAgents-CN/skills/ifind-repilot-news-search",
+          "resources/skills/TradingAgents-CN/skills/nanobot-agent-design",
+          "resources/skills/TradingAgents-CN/skills/skill_import_zljkaqmx"
+        ],
+        "tools": [
+          "resources/repos/TradingAgents-CN/core/tools/implementations/risk/altman_zscore.py"
+        ]
+      },
+      "status": "complete",
+      "counts": {
+        "working_tree_files": 1636,
+        "skills": 5,
+        "tools": 1
+      },
+      "license_boundary": "Hybrid licensing: Apache-2.0 applies to tradingagents/, cli/, docs/, tests/, web/, root config; app/, frontend/, core/ are source-available proprietary. The skills/ directory is not explicitly assigned a license in LICENSE; retain all upstream notices and obtain permission before redistribution/reuse."
+    },
+    {
+      "name": "dexter",
+      "url": "https://github.com/virattt/dexter",
+      "commit": "534f6be455523c5926eba72bdaf4f914555be5c9",
+      "license": "MIT (see README; repository does not include a standalone LICENSE file at this commit)",
+      "paths": {
+        "repository": "resources/repos/dexter",
+        "license": [],
+        "skills": [
+          "resources/skills/dexter/src/skills/dcf",
+          "resources/skills/dexter/src/skills/write-memo",
+          "resources/skills/dexter/src/skills/x-research"
+        ],
+        "tools": []
+      },
+      "status": "complete",
+      "counts": {
+        "working_tree_files": 239,
+        "skills": 3,
+        "tools": 0
+      }
+    },
+    {
+      "name": "daily_stock_analysis",
+      "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+      "commit": "17f4631ae19c71db76d9e58fea0e66457b6b8abd",
+      "license": "MIT",
+      "paths": {
+        "repository": "resources/repos/daily_stock_analysis",
+        "license": [
+          "resources/repos/daily_stock_analysis/LICENSE"
+        ],
+        "skills": [
+          "resources/skills/daily_stock_analysis/plugin/skills/stock_analyzer",
+          "resources/skills/daily_stock_analysis/repo-root"
+        ],
+        "tools": [
+          "resources/tools/daily_stock_analysis/core/etf_rotation.py",
+          "resources/tools/daily_stock_analysis/core/backtest_engine.py",
+          "resources/repos/daily_stock_analysis/src/services/portfolio_risk_service.py",
+          "resources/repos/daily_stock_analysis/src/services/alert_indicators.py"
+        ]
+      },
+      "status": "complete",
+      "counts": {
+        "working_tree_files": 1472,
+        "skills": 2,
+        "tools": 4
+      },
+      "skill_source_files": [
+        "resources/repos/daily_stock_analysis/plugin/skills/stock_analyzer/SKILL.md",
+        "resources/repos/daily_stock_analysis/SKILL.md"
+      ]
+    },
+    {
+      "name": "claude-cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "commit": "6456e20168a6041444f863c702f8b742497b27a1",
+      "license": "MIT",
+      "paths": {
+        "repository": "resources/repos/claude-cookbooks",
+        "license": [
+          "resources/repos/claude-cookbooks/LICENSE"
+        ],
+        "skills": [
+          "resources/skills/claude-cookbooks/skills/custom_skills/creating-financial-models",
+          "resources/skills/claude-cookbooks/skills/custom_skills/analyzing-financial-statements"
+        ],
+        "tools": []
+      },
+      "status": "complete (shallow clone, single branch main)",
+      "counts": {
+        "working_tree_files": 726,
+        "skills": 2,
+        "tools": 0
+      },
+      "dream_reference": {
+        "notebook": "resources/repos/claude-cookbooks/managed_agents/CMA_dreaming_with_a_dynamic_workflow.ipynb",
+        "nightly_script": "resources/repos/claude-cookbooks/managed_agents/dreaming_nightly.py",
+        "supporting_code": [
+          "resources/repos/claude-cookbooks/managed_agents/memory_distill_utils.py"
+        ],
+        "prompt_examples": "resources/repos/claude-cookbooks/managed_agents/example_data/memory_distill/prompts/",
+        "note": "Reference implementation only; not run or adopted in this stage. The local trading loop uses its own simple episodes.jsonl + memory.md Dream mechanism."
+      }
+    }
+  ],
+  "notes": [
+    "Original repositories are unmodified under resources/repos/ and retain their .git metadata and source license/notice files.",
+    "Skills are copied as complete original skill directories with relative paths preserved.",
+    "Tools were copied only where independent or license-compatible; coupled tools remain source references.",
+    "claude-cookbooks is a large repository; records identify its actual clone status rather than inventing a commit."
+  ]
+}

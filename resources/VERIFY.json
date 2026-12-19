@@ -1,0 +1,92 @@
+{
+  "financial-services": {
+    "path": "resources\\repos\\financial-services",
+    "url": "https://github.com/anthropics/financial-services",
+    "head": "18162e3e891fc005e5e44523e392e73a1a202da8",
+    "status_clean": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_note": ""
+  },
+  "ai-hedge-fund": {
+    "path": "resources\\repos\\ai-hedge-fund",
+    "url": "https://github.com/virattt/ai-hedge-fund",
+    "head": "4b9a91e472baa05fe7c6fed0804fee8370b2fdb0",
+    "status_clean": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_note": ""
+  },
+  "TradingAgents": {
+    "path": "resources\\repos\\TradingAgents",
+    "url": "https://github.com/TauricResearch/TradingAgents",
+    "head": "1d94c9c3a81567987d56b14b093f98fa995b71cd",
+    "status_clean": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_note": ""
+  },
+  "dexter": {
+    "path": "resources\\repos\\dexter",
+    "url": "https://github.com/virattt/dexter",
+    "head": "534f6be455523c5926eba72bdaf4f914555be5c9",
+    "status_clean": true,
+    "license_files": [],
+    "license_note": "README declares MIT; no LICENSE file is present in pinned upstream commit"
+  },
+  "claude-cookbooks": {
+    "path": "resources\\repos\\claude-cookbooks",
+    "url": "https://github.com/anthropics/claude-cookbooks",
+    "head": "6456e20168a6041444f863c702f8b742497b27a1",
+    "status_clean": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_note": ""
+  },
+  "TradingAgents-CN": {
+    "path": "resources\\repos\\TradingAgents-CN",
+    "url": "https://github.com/hsliuping/TradingAgents-CN",
+    "head": "7f7afac61695d599edb7b579af004c236d940aa2",
+    "status_clean": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_note": ""
+  },
+  "daily_stock_analysis": {
+    "path": "resources\\repos\\daily_stock_analysis",
+    "url": "https://github.com/ZhuLinsen/daily_stock_analysis",
+    "head": "17f4631ae19c71db76d9e58fea0e66457b6b8abd",
+    "status_clean": true,
+    "license_files": [
+      "LICENSE"
+    ],
+    "license_note": ""
+  },
+  "dream_reference_notebook": {
+    "path": "resources\\repos\\claude-cookbooks\\managed_agents\\CMA_dreaming_with_a_dynamic_workflow.ipynb",
+    "exists": true,
+    "bytes": 94459
+  },
+  "market_data": {
+    "AAPL": {
+      "path": "data\\raw\\AAPL.csv",
+      "bytes": 13815,
+      "rows_excluding_header": 127
+    },
+    "MSFT": {
+      "path": "data\\raw\\MSFT.csv",
+      "bytes": 13741,
+      "rows_excluding_header": 127
+    },
+    "NVDA": {
+      "path": "data\\raw\\NVDA.csv",
+      "bytes": 14207,
+      "rows_excluding_header": 127
+    }
+  }
+}

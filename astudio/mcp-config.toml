@@ -1,0 +1,19 @@
+# AStudio runtime MCP server fragment. Replace the three absolute paths if the
+# repository or virtual environment lives elsewhere.
+[features]
+rmcp_client = true
+
+[mcp_servers.hackflows-finance]
+command = "C:\\Users\\KC\\Desktop\\hackflows\\.venv\\Scripts\\python.exe"
+args = [
+  "C:\\Users\\KC\\Desktop\\hackflows\\mcp_server.py",
+  "--project-root",
+  "C:\\Users\\KC\\Desktop\\hackflows",
+  "--symbol",
+  "AAPL",
+  "--start-date",
+  "2026-08-03",
+]
+startup_timeout_sec = 30
+tool_timeout_sec = 600
+default_tools_approval_mode = "auto"

@@ -1,0 +1,32 @@
+# Local environment and Python artifacts
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Third-party repositories and local-only market data
+resources/repos/
+resources/skills/
+resources/tools/
+data/raw/*.csv
+
+# Runtime state and generated evidence
+sessions/
+dream/runs/
+dream/capability-changes/
+memory/snapshots/
+versions/capabilities/
+results/**
+!results/integration-final-unittest.txt
+!results/integration-memory-off-pi/
+!results/integration-memory-off-pi/**
+!results/capability-iteration-validation/
+!results/capability-iteration-validation/pi-session-integrated-evidence.json
+!results/astudio-validation/
+!results/astudio-validation/mcp-stdio-integration/
+!results/astudio-validation/mcp-stdio-integration/**
+!results/astudio-validation/REPORT.md
+
+# Local tooling
+.DS_Store
+Thumbs.db

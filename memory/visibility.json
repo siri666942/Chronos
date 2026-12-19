@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "effective_date": null,
+      "dream_run": null,
+      "files": {
+        "research-protocol.md": "1f69393149628c99bb35b968954a42a5173e897e8f5c7de14fea5516007b2ae3",
+        "_index.md": "93e4df148374c8d8972aa0528e8861e902432ed23f914eb1c22cf0e22d83edad"
+      }
+    },
+    {
+      "effective_date": "2026-08-04",
+      "dream_run": "dream-20261218-210632-060223",
+      "files": {
+        "_index.md": "abf5945f5a1643e78f8ae61777e18fefdafcb01fac4d7d0439ebdc4434b03aa8",
+        "legacy-pi-episode-001.md": "cad8d584a2bb4cddba91ff4fab0bdc5cd27aa0eeccb11f1d3291afe94c817205",
+        "legacy-pi-episode-002.md": "b8f1004403ae4bebe721d8b19355aeef95996c11432761ee219e40d591fdb4e2",
+        "research-protocol.md": "1f69393149628c99bb35b968954a42a5173e897e8f5c7de14fea5516007b2ae3"
+      }
+    },
+    {
+      "effective_date": "2026-08-06",
+      "dream_run": "dream-20261218-213129-149081",
+      "files": {
+        "_index.md": "5c58e0943a3daf33b8dc4568ab22b773d7a8e4c4b4a11f8951c864cf2dd95b8d",
+        "legacy-pi-episode-001.md": "cad8d584a2bb4cddba91ff4fab0bdc5cd27aa0eeccb11f1d3291afe94c817205",
+        "legacy-pi-episode-002.md": "b1c48dc9651e97d05a71cb32dbd9ff0c8a766c31be66a07f82480669698b7cdf",
+        "research-protocol.md": "1f69393149628c99bb35b968954a42a5173e897e8f5c7de14fea5516007b2ae3",
+        "trade-episode-003.md": "13c4d0a2c445d7a0b8098fb31e55e713baf8ec8d5f694857ccfe89d989bb1381"
+      }
+    }
+  ]
+}

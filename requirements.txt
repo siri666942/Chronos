@@ -1,0 +1,6 @@
+yfinance>=0.2
+gym-trading-env==0.3.5
+pandas>=2
+matplotlib>=3.8
+numpy>=1.26
+mcp==2.3.0

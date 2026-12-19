@@ -1,5 +1,7 @@
 # Chronos — 可自我演化的金融研究智能体
 
+[![Python](https://img.shields.io/badge/Python-3.12-3776AB?style=flat-square&logo=python&logoColor=white)](#快速体验) [![Agent](https://img.shields.io/badge/Agent-Pi-324E99?style=flat-square)](#核心机制) [![Dream](https://img.shields.io/badge/Memory-Dream-C36141?style=flat-square)](#核心机制) [![Context](https://img.shields.io/badge/Context-Engineering-556B57?style=flat-square)](#核心机制) [![MCP](https://img.shields.io/badge/Tools-MCP-4B5563?style=flat-square)](#平台集成) [![HackFlows](https://img.shields.io/badge/HackFlows-2026-F0B34D?style=flat-square)](#) [![Status](https://img.shields.io/badge/Status-Research%20Prototype-8B7760?style=flat-square)](#研究边界与未来方向)
+
 > **让金融智能体在历史市场中实践，在 Dream 中复盘，在下一次决策中使用新经验，甚至重塑自己的工具箱。**
 
 Chronos 是一个面向金融研究的自改进智能体实验系统。我们没有试图直接编写一套最优交易策略，而是为智能体构建一个可反复实践、获得反馈、积累经验和更新能力的环境，探索其持续学习的可能性。
@@ -47,6 +49,8 @@ Chronos 基于 `gym-trading-env` 构建历史市场回放环境，使用本地�
 ### 2. Dream：让经验跨越会话生命周期
 
 Chronos 将 Anthropic 的 Dream 工作流引入金融研究场景，并扩展了对智能体能力环境的维护机制。
+
+研究参考：[The components of agent memory（Anthropic，2026-11-06）](https://www.anthropic.com/research/components-of-agent-memory) · [Effective context engineering for AI agents（Anthropic，2025-09-29）](https://www.anthropic.com/research/effective-context-engineering-for-ai-agents)。[路演文稿](docs/chronos-presentation.html) 中附有原文截图，并区分原始研究与本项目的扩展。
 
 ```mermaid
 flowchart TD
@@ -149,7 +153,7 @@ Chronos 将 TokenDance 接入模型调用层，支持直接模型决策和可选
 
 已实际完成模型调用、历史回放决策及扣费对账；新 OAuth 授权、后台应用绑定和真实付款重试尚无完整实测记录，相关逻辑已有离线验证。直接 TokenDance 模式不提供 Pi 的工具、记忆及 Dream 能力。
 
-[接入说明](docs/tokenpay.md) · [真实调用与计费证据](results/tokendance-validation/INDEX.md)
+[接入说明](docs/tokenpay.md) · [真实调用与计费证据](results/tokendance-validation/INDEX.md) · [TokenDance 后台调用截图](results/tokendance-validation/dashboard-calls.webp)
 
 ## 快速体验
 

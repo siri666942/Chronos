@@ -20,6 +20,14 @@ No API key, Authorization header, browser session, or service credential is incl
   session with visible-history prompt, raw output, transcript, and execution record.
   It is a stateless chat log, not a Pi tool trace.
 
+## TokenDance dashboard evidence
+
+The following user-supplied dashboard screenshot shows the three successful Chronos model calls (2026-12-19, local time). Cropped to the three relevant rows to exclude unrelated account history; no credential is shown. The displayed 2.5K input tokens are rounded; the exact usage is documented below.
+
+![TokenDance dashboard: three successful model calls](dashboard-calls.webp)
+
+This screenshot corroborates the real API calls and charges; it is not evidence of application attribution, OAuth completion, or an actual payment retry.
+
 ## Balance and usage reconciliation
 
 Official `GET /portal/api/v1/user/balance` and `GET /portal/api/v1/usage`, using the

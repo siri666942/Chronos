@@ -135,7 +135,7 @@ Dream 采用独立于交易决策的模型会话，由三个阶段组成：
 - **能力复用：** 通过本地 MCP Server 暴露市场状态、历史查询、账户、模拟交易、时间推进、记忆查询、Dream 等 9 个工具；已完成 MCP 协议联调与 8 项代表性工具调用验证。
 - **边界：** A Studio 原生模型侧 MCP 端到端调用未验证成功；现有开发会话未包含原生 `/init` 记录。两类证据不混用。
 
-详见 [A Studio 配置与使用](astudio/README.md)、[MCP 联调报告](results/astudio-validation/REPORT.md) 与 [真实开发使用说明](docs/astudio-development-evidence.md)。
+详见 [A Studio 配置与使用](astudio/README.md)、[MCP 联调报告](results/astudio-validation/REPORT.md) 与 [真实开发使用说明（会话压缩包与截图）](docs/astudio-development-evidence.md)。
 
 ### TokenPay（词元跳动）
 

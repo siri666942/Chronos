@@ -12,7 +12,7 @@
 `sessions/2026/12/19/rollout-2026-12-19T13-13-42-01a28cb8-57af-7672-be61-081f3034bb40.jsonl`
 
 - 会话 ID：`01a28cb8-57af-7672-be61-081f3034bb40`。
-- 原始文件大小：1,478,225 字节；SHA-256 记录在提交包的 `astudio-evidence/manifest.json`。
+- 原始文件大小：1,478,225 字节；SHA-256 记录在[文件清单](evidence/astudio-2026-12-19/manifest.json)。
 - 模型通道：`astron_gateway`；`turn_context.model` 为
   `builtin/c3BhcmsteDIuNg`，其解码名为 `spark-x2.6`。
 - 会话工作目录：`C:\Users\KC\Desktop\hackflows`。
@@ -22,6 +22,10 @@
 - 该会话中**没有**用户输入 `/init` 的记录；此文本若出现在检索内容中只是读到文档。
   项目不补造该记录。
 
-提交包的 `astudio-evidence/` 保留未修改的原始 JSONL 副本、两张用户截图、会话说明和
-哈希清单；压缩为 `Chronos-AStudio-Evidence.zip`。应用目录里的认证缓存和其他会话
-不会被打包。
+## 评审材料
+
+- [会话压缩包](evidence/astudio-2026-12-19/astudio-sessions-2026-12-19.zip)：A Studio 用户数据目录中 2026-12-19 的全部 10 个 JSONL 原始会话，以及下方截图和哈希清单。压缩包保留原始文件内容；会话创建时间按本地日期目录归档。
+- [截图](evidence/astudio-2026-12-19/astudio-submission-screenshot.png)：A Studio 桌面端的 Chronos 提交整理任务与完成情况。
+- [文件清单与 SHA-256](evidence/astudio-2026-12-19/manifest.json)：可用于核对各原始文件与截图。
+
+截图中的开发整理任务对应上面列出的 13:13:42 会话。会话记录和截图说明实际使用了 A Studio；它们本身不证明 A Studio 模型侧 MCP 工具调用成功。

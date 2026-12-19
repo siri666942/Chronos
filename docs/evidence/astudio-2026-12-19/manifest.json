@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-19",
+  "timezone": "Asia/Shanghai",
+  "sessions": [
+    {
+      "file": "rollout-2026-12-19T00-32-02-01a289ff-0a76-73a3-afe5-0a0463cbf64d.jsonl",
+      "bytes": 385099,
+      "sha256": "e1e172ca00985f3d397056a703f80c9b536e70bafe3538484f4a287f332bcb55"
+    },
+    {
+      "file": "rollout-2026-12-19T00-34-30-01a28a01-4a44-7551-8a1d-ade07a36283f.jsonl",
+      "bytes": 12894,
+      "sha256": "bbb62b16048142fac7df9948b70c8b754ea9c3185dbacb6d212fd4bc90955586"
+    },
+    {
+      "file": "rollout-2026-12-19T12-11-36-01a28c7f-846e-77a0-8bf9-663e7db466d0.jsonl",
+      "bytes": 414031,
+      "sha256": "c64355db43bba62b21ca607b2e5581cb14792ca719f980014c6cd7a058b26b18"
+    },
+    {
+      "file": "rollout-2026-12-19T12-11-46-01a28c7f-a7fd-7ae0-82ff-fed1ae2c8b43.jsonl",
+      "bytes": 11640,
+      "sha256": "fb30586232457fef9524f4baddb207ea172ca28ce6864371fda47bf497193da6"
+    },
+    {
+      "file": "rollout-2026-12-19T12-16-35-01a28c84-13e2-79d0-8912-c5648f634504.jsonl",
+      "bytes": 214474,
+      "sha256": "fc19f359ea5e0c7b407a4ca4ac3359a04eb04e04b342951963a6f8c74bab1238"
+    },
+    {
+      "file": "rollout-2026-12-19T12-16-37-01a28c84-1a31-7993-85fe-a4d483cfdce3.jsonl",
+      "bytes": 11928,
+      "sha256": "a9d84f3b41714e3a7a611cde8bd78813e8c5d9f13ea234307b50e6aecd270abe"
+    },
+    {
+      "file": "rollout-2026-12-19T13-13-42-01a28cb8-57af-7672-be61-081f3034bb40.jsonl",
+      "bytes": 1478225,
+      "sha256": "84f15c3824155308b7bfc8e5ca66d167388e6bf0d22cf08410c0e648965d29e2"
+    },
+    {
+      "file": "rollout-2026-12-19T13-14-56-01a28cb9-735b-76d1-820f-b77661c6c066.jsonl",
+      "bytes": 29698,
+      "sha256": "55dda17de7d057ab71f6e88aae99152e4a05a01820b6283b816313c0ac41b8d5"
+    },
+    {
+      "file": "rollout-2026-12-19T21-40-38-01a28e88-6fe4-7ea0-9644-fce4afe0bd2d.jsonl",
+      "bytes": 376307,
+      "sha256": "f6cc3cd2f30662ec467dd5f3e83d88a3634028f277198c4f328f06ee05047994"
+    },
+    {
+      "file": "rollout-2026-12-19T21-41-54-01a28e89-9934-7a93-a2fe-fe01ad6aa4c5.jsonl",
+      "bytes": 14562,
+      "sha256": "fba0947162de513e8da8380e8fb36d28c9e4d865744bc043a829b5c602a8f0b9"
+    }
+  ],
+  "screenshot": {
+    "file": "astudio-submission-screenshot.png",
+    "sha256": "ab0ba1c89bed01c62ed194688def38d6d25980e6bfb0c5903dd531313bc54cbb"
+  }
+}

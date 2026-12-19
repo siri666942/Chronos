@@ -233,7 +233,7 @@ reported as a full AStudio model integration.
 ## 9. A Studio product-use evidence, separate from MCP validation
 
 The final repository/delivery cleanup was actually performed in A Studio Desktop with
-Spark-X2.6. See `docs/astudio-development-evidence.md`. The selected raw session proves
+Spark-X2.6. See [development-use evidence, session archive, and screenshot](docs/astudio-development-evidence.md). The selected raw session proves
 real model responses and tool actions (read, shell, edit, write); it has **no `/init`
 record**. Do not conflate this real product-use evidence with a successful model-side MCP
 tool call or claim an `/init` that did not happen.

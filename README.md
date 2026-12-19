@@ -190,19 +190,32 @@ repository and delivery docs. That real development session is documented in
 records and screenshots are packaged with the final submission. It did not contain an
 `/init` record, so it does not satisfy that strict competition field by itself.
 
-## Optional TokenDance / TokenPay Fallback
+## Optional TokenDance / TokenPay Integration
 
-`src/tokenpay.py` is a small optional OpenAI-compatible backup for a Pi **decision** call
-that fails with a transient invocation error (timeout, disconnect, 408/429/5xx). It reuses
-the existing prompt and environment variables for credentials; it is skipped when no
-credentials are configured, and a successful default model call is unchanged. Every
-fallback result is recorded with its real backend/model. It is stateless and does not
-replace Pi tools, Memory access, capability editing, or Dream.
+`src/tokenpay.py` reuses Chronos's `Agent` protocol and HTTP boundary in three ways:
+an optional stateless fallback when a Pi **decision** call has a transient invocation
+failure (timeout, disconnect, 408/429/5xx); `run.py --backend tokendance`, a direct
+tool-free historical decision replay; and a local in-memory OAuth workbench at
+`python -m src.tokenpay_web`. Default Pi and normal runs remain unchanged without
+credentials. Direct TokenDance runs disable Memory, tools and Dream; they are not
+claimed as a replacement for Pi's tool environment.
 
-This is **adapter implemented and Mock-tested, not a verified live TokenDance call**.
-The full TokenPay specialty (OAuth + PKCE, registered unique APP URL, and insufficient
-balance recharge-and-retry) is not implemented. Configuration and the exact evidence
-boundary are in [`docs/tokenpay.md`](docs/tokenpay.md).
+The provider sends the official Bearer key, model and stable `X-App-URL`; optional
+environment/file configuration keeps real keys out of Git and logs. OAuth uses S256
+PKCE, a local callback, HttpOnly state cookie, one-use exchange and process-memory
+storage. Account status and optional usage/redemption use the same key. Recovery
+headers distinguish top-up, reauthorization and period quota. A top-up requires an
+explicit integer-yuan amount confirmation; the UI polls the official status URL and
+retries the identical original request once only after server status `paid`.
+
+**Verified live:** real official model call and historical-market replay, balance and
+usage queries, same-trace charge reconciliation and real `reference_cost`. **Mock-tested,
+not verified live:** fresh OAuth consent/exchange, dashboard APP URL binding and
+attribution, and an insufficient-balance → real payment → retry round trip. Request
+headers were sent, but the public usage API doesn't expose APP URL and no binding
+endpoint is documented. Configuration, evidence and manual handoff are in
+[`docs/tokenpay.md`](docs/tokenpay.md) and
+[`results/tokendance-validation/INDEX.md`](results/tokendance-validation/INDEX.md).
 
 ## Quick Start
 
@@ -217,6 +230,11 @@ py -3.12 -m venv .venv
 
 The default runs 10 decisions on `data/raw/AAPL.csv`, triggers a local Dream every 5
 decisions, and writes results to a new `results/<backend>-<timestamp>/` directory.
+A local TokenDance workbench is available with
+`.\.venv\Scripts\python.exe -m src.tokenpay_web`; see `docs/tokenpay.md` for OAuth,
+billing, attribution and manual verification boundaries. The same repository now has
+100 offline tests (`unittest discover -s tests`); `scripts/verify_offline.py` is the
+clean-directory Mock smoke path and does not claim a model run.
 
 Downloading market data is a separate one-time step:
 

@@ -1,0 +1,22 @@
+{
+  "kind": "trading_decision",
+  "episode": 1,
+  "run_dir": "results\\tokendance-validation\\direct-experiment",
+  "symbol": "AAPL",
+  "as_of_date": "2026-09-01",
+  "backend": "tokendance",
+  "requested_backend": "tokendance",
+  "fallback_reason": null,
+  "actual_decision_backend": "tokendance",
+  "actual_model": "deepseek-v4.1-flash-1214",
+  "format_correction": null,
+  "live_compilation": false,
+  "memory_mode": "Memory is disabled for this run. Do not assume any prior memory.",
+  "legacy_fallback": false,
+  "session_id": "trade-20261219-074107-249876-a652e764",
+  "status": "finished",
+  "created_at": "2026-12-19T07:41:07.268422+00:00",
+  "finished_at": "2026-12-19T07:41:08.899695+00:00",
+  "native_session_file": "raw.jsonl",
+  "transcript_file": "transcript.txt"
+}

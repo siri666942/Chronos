@@ -51,6 +51,13 @@ results/**
 !results/integration-memory-off-pi/
 !results/integration-memory-off-pi/**
 !results/integration-final-unittest.txt
+!results/tokendance-validation/
+!results/tokendance-validation/**
+!results/tokendance-validation/INDEX.md
+!results/tokendance-validation/TOKENPAY_VERIFICATION.md
+!results/tokendance-validation/verification.json
+!sessions/trading/trade-20261219-074107-249876-a652e764/
+!sessions/trading/trade-20261219-074107-249876-a652e764/**
 
 # Local tooling
 config/pi.toml

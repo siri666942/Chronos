@@ -1,0 +1,14 @@
+[
+  {
+    "date": "2026-09-01",
+    "episode": 0,
+    "portfolio_value": 10000.0,
+    "position": 0.0
+  },
+  {
+    "date": "2026-09-02",
+    "episode": 1,
+    "portfolio_value": 9992.384261337509,
+    "position": 0.5
+  }
+]

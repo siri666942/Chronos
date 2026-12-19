@@ -1,0 +1,47 @@
+{
+  "http_status": 200,
+  "requested_model": "deepseek-v4.1-flash-1214",
+  "response": {
+    "id": "3cfa2c81c47b476c8d2e4c4b9cdbcf3f",
+    "object": "chat.completion",
+    "created": 1797664885,
+    "model": "deepseek-v4.1-flash-1214",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\"target_position\": 0.5, \"reason\": \"Only two closes are supplied: 309.38 then 311.0, a modest +0.52% uptick with no volatility, trend, or drawdown context. With cash-only account and no risk data, a neutral half position balances the mildly positive signal against insufficient history.\"}",
+          "reasoning_content": null
+        },
+        "logprobs": null,
+        "finish_reason": "stop",
+        "matched_stop": 1
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 145,
+      "total_tokens": 218,
+      "completion_tokens": 73,
+      "prompt_tokens_details": {
+        "cached_tokens": 0
+      },
+      "reasoning_tokens": 0,
+      "completion_tokens_details": {
+        "reasoning_tokens": 0
+      },
+      "cost": 0.000874
+    },
+    "metadata": {
+      "weight_version": "default",
+      "weight_versions": [
+        {
+          "version": "default",
+          "start": 0,
+          "end": 73
+        }
+      ]
+    }
+  },
+  "elapsed_seconds": 1.12
+}

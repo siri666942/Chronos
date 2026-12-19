@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 import platform
 import subprocess
 from datetime import datetime, timezone
@@ -148,7 +149,6 @@ class Experiment:
         self.use_builtin_mock = use_builtin_mock
         self.provider = provider
         self.model = model
-        self.dream_enabled = dream_enabled
         if dream_mode in ("local", "legacy", "off"):
             self.dream_mode = dream_mode
         else:
@@ -156,6 +156,9 @@ class Experiment:
             # ``dream_enabled=False`` keep memory mounting but skip Dream.
             self.dream_mode = "local"
         self.legacy_mode = self.dream_mode == "legacy"
+        self.dream_enabled = (
+            dream_enabled and self.dream_mode != "off" and not isinstance(agent, TokenDanceProvider)
+        )
         self.legacy_memory_path = self.run_dir / "memory.md"
         self.episodes_path = self.run_dir / "episodes.jsonl"
         self.episodes_path.write_text("", encoding="utf-8")
@@ -168,9 +171,11 @@ class Experiment:
             )
         self.dream_runner: LocalDreamRunner | None = None
         self.tokenpay_provider = (
-            TokenDanceProvider.from_env() if isinstance(agent, PiAgent) else None
+            TokenDanceProvider.from_local_config(self.project_root, environ=os.environ)
+            if isinstance(agent, PiAgent)
+            else None
         )
-        if dream_enabled and dream_mode != "off" and not use_builtin_mock:
+        if self.dream_enabled and dream_mode != "off" and not use_builtin_mock:
             self.dream_runner = LocalDreamRunner(
                 self.project_root,
                 provider=provider,
@@ -278,13 +283,15 @@ class Experiment:
                 f"v{capability_version:04d}" if capability_workspace is not None else None
             ),
         }
-        if self.dream_mode == "off":
+        if self.dream_mode == "off" or isinstance(self.agent, TokenDanceProvider):
             return {
                 "mode": "disabled",
                 "loaded_files": {},
                 "loaded_order": [],
                 **capability_fields,
-                "note": "Memory is disabled for this run; no persistent memory is mounted or injected.",
+                "note": "Memory is disabled for this run; no persistent memory is mounted or injected."
+                if self.dream_mode == "off"
+                else "TokenDance is a stateless model-API provider. Memory and capabilities are disabled for this direct run.",
             }
         if self.legacy_mode:
             return {
@@ -474,7 +481,7 @@ class Experiment:
             decision_number += 1
             before = self.market.state()
             history = self.market.visible_history()
-            memory_off = self.dream_mode == "off"
+            memory_off = self.dream_mode == "off" or isinstance(self.agent, TokenDanceProvider)
             memory_context = self._read_memory_selection(before["date"])
             session_id, session_dir, workspace = new_trading_session(
                 self.project_root,
@@ -489,9 +496,12 @@ class Experiment:
                 "task": "decide",
                 "instruction": (
                     "Choose target_position from [0.0, 0.5, 1.0]. "
-                    + self._memory_prompt()
-                    + " "
-                    + self._capability_prompt()
+                    + (
+                        "This is a tool-free TokenDance call. Memory and evolved skills/tools "
+                        "are disabled for this run; do not assume access to files or prior sessions. "
+                        if isinstance(self.agent, TokenDanceProvider)
+                        else self._memory_prompt() + " " + self._capability_prompt()
+                    )
                     + " Use only the supplied visible market data and account. Return one JSON object "
                     "with target_position and a brief reason."
                 ),
@@ -602,10 +612,17 @@ class Experiment:
             )
             if actual_backend == "tokendance":
                 notes = [
-                    "Optional stateless TokenDance fallback answered after a transient primary "
-                    "invocation failure. The primary provider's failed invocation is not "
-                    "presented as a Pi tool trace; this record contains the original prompt, "
-                    "the fallback's raw response, and the program execution result."
+                    (
+                        "Direct stateless TokenDance chat-completions decision. No tool calls, "
+                        "file access, Memory injection, or Dream execution are claimed for this "
+                        "model. Contains the original visible-history prompt, raw response, and "
+                        "program execution result."
+                        if isinstance(self.agent, TokenDanceProvider)
+                        else "Optional stateless TokenDance fallback answered after a transient "
+                        "primary invocation failure. The primary provider's failed invocation is "
+                        "not presented as a Pi tool trace; this record contains the original "
+                        "prompt, the fallback's raw response, and the program execution result."
+                    )
                 ]
             actual_model = (
                 None
@@ -662,6 +679,9 @@ class Experiment:
                 "backend": actual_backend,
                 "requested_backend": self.agent.name,
                 "fallback_reason": fallback_reason,
+                "usage": result.usage,
+                "trace_id": result.trace_id,
+                "request_id": result.request_id,
                 "input": prompt_payload,
                 "decision": decision,
                 "raw_output": result.raw_output,

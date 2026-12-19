@@ -238,13 +238,26 @@ real model responses and tool actions (read, shell, edit, write); it has **no `/
 record**. Do not conflate this real product-use evidence with a successful model-side MCP
 tool call or claim an `/init` that did not happen.
 
-## 10. Optional TokenDance / TokenPay backup
+## 10. TokenDance / TokenPay integration and measured boundary
 
-`src/tokenpay.py` is a stateless, opt-in OpenAI-compatible decision fallback, Mock-tested
-in `tests/test_tokendance_fallback.py`; no valid credential or real TokenPay request was
-used. It does not implement OAuth, backend binding, recharge/retry, or demonstrated Token
-consumption. See `docs/tokenpay.md` for the official interface sources and the exact
-difference between an adapter and the specialty's three mandatory integrations.
+Real official calls, balance/usage records, trace IDs and a one-decision historical
+replay are in `results/tokendance-validation/`. The public chat gateway returned valid
+decision JSON; official balance/usage ledger sums match the three recorded test charges
+(218 + 202 + 1459 micro-CNY), including a real `reference_cost` of 2918 for the replay.
+These establish real model/compute usage, not the TokenPay specialty's three complete
+product flows.
+
+`src/tokenpay.py` and `src/tokenpay_web.py` implement direct and optional-fallback
+providers, S256 PKCE OAuth with state and one-use exchange, attribution headers,
+account/usage/redemption calls, explicit recharge confirmation/QR/polling, and automatic
+retry of the exact original prompt after `paid`. Default Pi is unchanged; direct calls
+are explicitly stateless. Offline tests cover those flows, including Mock payment.
+
+Not verified live: a fresh official OAuth consent/exchange, backend APP URL binding or
+attribution (no public binding API found), and real insufficient balance → payment →
+retry. No payment was created or completed in this validation. See
+`results/tokendance-validation/TOKENPAY_VERIFICATION.md` and `docs/tokenpay.md` before
+claiming specialty completion.
 
 ## 9. Known negative evidence: full three-layer Dream is not yet stable
 

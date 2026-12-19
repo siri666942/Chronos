@@ -4,3 +4,4 @@ pandas>=2
 matplotlib>=3.8
 numpy>=1.26
 mcp==2.3.0
+qrcode[pil]>=7.4

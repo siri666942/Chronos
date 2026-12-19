@@ -1,0 +1,53 @@
+{
+  "tested_at_utc": "2026-12-19T07:41:09Z",
+  "official_docs": {
+    "model_gateway": "https://tokendance.space/docs/protocol-openai-chat-completions.md",
+    "oauth_pkce": "https://tokendance.space/docs/api-key-oauth.md",
+    "app_attribution": "https://tokendance.space/docs/app-attribution.md",
+    "agent_payment": "https://tokendance.space/docs/agent-payment.md",
+    "open_api": "https://tokendance.space/docs/open-api.md"
+  },
+  "model": "deepseek-v4.1-flash-1214",
+  "app_url_sent": "app://chronos-historical-agent",
+  "real_model_calls": [
+    {
+      "trace_id": "879fa99f2bb8418107077a2306ec2ace",
+      "usage_id": "01MA6JTJSW1K026S65KP1KHSBN",
+      "total_tokens": 218,
+      "cost_micro_cny": 218,
+      "balance_charged_micro_cny": 218
+    },
+    {
+      "trace_id": "ebbd04ac239a7ff3c941068a0dc489ff",
+      "usage_id": "01MA6KV3EMCXZDPC56T0HFP2BT",
+      "total_tokens": 265,
+      "cost_micro_cny": 202
+    },
+    {
+      "trace_id": "bc10c45b77a5752fa7415cdacc93dcf3",
+      "usage_id": "01MA6KYQA6NQFPFXJT5SNBK29J",
+      "total_tokens": 2624,
+      "cost_micro_cny": 1459,
+      "reference_cost_micro_cny": 2918,
+      "experiment_record": "direct-experiment/episodes.jsonl"
+    }
+  ],
+  "ledger": {
+    "before_credits_used": 97584348,
+    "after_credits_used": 97586227,
+    "sum_of_three_recorded_costs": 1879,
+    "after_balance": 12413773
+  },
+  "verified_live": [
+    "model_chat_completions_200_with_valid_json",
+    "model_usage_and_trace_record",
+    "balance_query_and_charge_reconciliation",
+    "usage_query_and_reference_cost",
+    "historical_market_experiment_one_decision"
+  ],
+  "not_verified_live": [
+    "fresh_oauth_consent_and_key_exchange",
+    "dashboard_app_url_binding_and_attribution_record",
+    "live_insufficient_balance_payment_paid_and_automatic_retry"
+  ]
+}

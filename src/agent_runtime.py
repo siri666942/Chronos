@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import json
 import subprocess
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Protocol
 
@@ -18,6 +18,9 @@ class AgentResult:
     exit_code: int
     model: str | None = None
     fallback_reason: str | None = None
+    usage: dict = field(default_factory=dict)
+    trace_id: str | None = None
+    request_id: str | None = None
 
 
 class Agent(Protocol):

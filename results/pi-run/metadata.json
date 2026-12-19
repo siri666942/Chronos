@@ -1,0 +1,9 @@
+{
+  "started_at": "2026-12-18T19:37:08.205758+00:00",
+  "symbol": "AAPL",
+  "csv_path": "C:\\Users\\KC\\Desktop\\hackflows\\data\\raw\\AAPL.csv",
+  "agent_requested": "pi",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "dream_every": 5,
+  "decision_count": 10
+}

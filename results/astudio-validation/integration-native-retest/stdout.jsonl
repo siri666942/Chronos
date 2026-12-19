@@ -1,0 +1,9 @@
+{"type":"thread.started","thread_id":"01a28c8b-02f8-7bc1-a8ec-6441758e88b4"}
+{"type":"turn.started"}
+{"type":"error","message":"Reconnecting... 1/5 (unexpected status 401 Unauthorized: {\"message\":\"HMAC signature cannot be verified: apikey not found\"}, url: https://maas-api.cn-huabei-1.xf-yun.com/v1/responses)"}
+{"type":"error","message":"Reconnecting... 2/5 (unexpected status 401 Unauthorized: {\"message\":\"HMAC signature cannot be verified: apikey not found\"}, url: https://maas-api.cn-huabei-1.xf-yun.com/v1/responses)"}
+{"type":"error","message":"Reconnecting... 3/5 (unexpected status 401 Unauthorized: {\"message\":\"HMAC signature cannot be verified: apikey not found\"}, url: https://maas-api.cn-huabei-1.xf-yun.com/v1/responses)"}
+{"type":"error","message":"Reconnecting... 4/5 (unexpected status 401 Unauthorized: {\"message\":\"HMAC signature cannot be verified: apikey not found\"}, url: https://maas-api.cn-huabei-1.xf-yun.com/v1/responses)"}
+{"type":"error","message":"Reconnecting... 5/5 (unexpected status 401 Unauthorized: {\"message\":\"HMAC signature cannot be verified: apikey not found\"}, url: https://maas-api.cn-huabei-1.xf-yun.com/v1/responses)"}
+{"type":"error","message":"unexpected status 401 Unauthorized: {\"message\":\"HMAC signature cannot be verified: apikey not found\"}, url: https://maas-api.cn-huabei-1.xf-yun.com/v1/responses"}
+{"type":"turn.failed","error":{"message":"unexpected status 401 Unauthorized: {\"message\":\"HMAC signature cannot be verified: apikey not found\"}, url: https://maas-api.cn-huabei-1.xf-yun.com/v1/responses"}}

@@ -1,0 +1,16 @@
+{
+  "name": "price-return",
+  "description": "Calculate a decimal close-to-close return from two prices.",
+  "entry": "main.py",
+  "tests": [
+    {
+      "args": [
+        "100",
+        "110"
+      ],
+      "expect_json": {
+        "return": 0.1
+      }
+    }
+  ]
+}

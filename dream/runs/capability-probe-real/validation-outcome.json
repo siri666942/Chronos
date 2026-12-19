@@ -1,0 +1,7 @@
+{
+  "ok": true,
+  "error": null,
+  "publish": null,
+  "no_change_reason": "No session transcripts, run logs, trade/settlement records, or resources/ tree are present; the three requested sessions contain metadata only, so capability observations cannot be derived without inventing evidence. No skills or workspace tools exist, and no importable tool directories or validated tool.json wrappers were found.",
+  "curator_exit_code": 0
+}

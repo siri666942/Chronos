@@ -1,12 +1,21 @@
-# 开源金融资源池
+# 开源金融资源池（Chronos）
 
 阶段：**仅收集、整理与索引**。未注册 Skills，未做 MCP 封装，未评估或运行第三方工具，未安装第三方项目的完整依赖。
 
+> 分发边界：第三方仓库、原始 Skill 目录和 Tool 源码不随公开仓库提交。公开仓库只保留资源索引、
+> 来源/Commit/许可证元数据与校验记录。需要完整资源池时，用 `scripts/setup_resources.py` 从
+> `SOURCES.json` 中记录的上游地址按固定 Commit 重新获取，并保留各上游的许可证与声明。
+
 ## 目录导航
 
-- `repos/`：七个原始仓库的 `--depth 1` 单分支浅克隆。原始代码未修改，保留 `.git`、README、LICENSE/NOTICE 与来源信息。
-- `skills/`：从原仓库按来源复制的真实 `SKILL.md` 目录；保留原相对路径、脚本、引用/模板、许可证和必要附件。完整逐条清单位于 `skills/INDEX.md`。
-- `tools/INDEX.md`：实际实现的金融计算、估值、回测、风险与技术指标模块索引；可独立复用者已复制到 `tools/`，耦合或授权受限者仅保留源码引用。
+- `repos/`（本地生成，不提交）：上游仓库的 `--depth 1` 单分支浅克隆。原始代码未修改，保留
+  `.git`、README、LICENSE/NOTICE 与来源信息。
+- `skills/`（本地生成，不提交）：从上游复制的真实 `SKILL.md` 目录，保留原相对路径、脚本、
+  引用/模板、许可证和必要附件。完整逐条清单由 `scripts/setup_resources.py` 生成到本地
+  `skills/INDEX.md`。
+- `tools/`（本地生成，不提交）：实际实现的金融计算、估值、回测、风险与技术指标模块索引；
+  可独立复用者复制到 `tools/`，耦合或授权受限者仅保留源码引用。完整条目由
+  `scripts/setup_resources.py` 生成到本地 `tools/INDEX.md`。
 - `SOURCES.json`：七个仓库的 URL、固定 Git commit、许可证、对应仓库/Skills/Tools 路径（机器可读）。
 - `VERIFY.json`：资源校验脚本的工作树提交、清洁状态、许可证文件及本地行情完整性结果。
 
@@ -53,6 +62,19 @@
 - 提示词与示例数据：`repos/claude-cookbooks/managed_agents/example_data/memory_distill/`
 
 官方教程的流程是：导出已完成会话 transcript → analyzer agents 逐份提炼小型互链记忆文件 → organizer 统一整理与校验 → 下一 session 只读挂载记忆。本项目的本地版本已阅读并复用其 Analyzer/Organizer Prompt 与 Memory Store 组织方式，只将 Claude Managed Agents 替换为本机 Pi CLI，将云端 Memory Store 替换为本地 Markdown 目录，将动态 workflow 替换为 `dream/run.py` 的串行调度；未申请 Anthropic API、未使用 Claude 云服务。本地 Dream 已真实运行（成功 run：`dream/runs/dream-20261218-213129-149081/`）。旧单文件 `memory.md` 仅作为显式 fallback 保留。资源池仍未注册 MCP/Skills，也未安装第三方项目的全部依赖。
+
+## 获取资源池
+
+公开仓库不附带第三方源码、Skill 目录或 Tool 源码。运行以下脚本即可按 `SOURCES.json`
+中固定的 Commit 从上游重新获取完整资源池（含 `repos/`、`skills/`、`tools/`），并重新生成
+本地 `skills/INDEX.md` 与 `tools/INDEX.md`：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\setup_resources.py
+```
+
+脚本只做浅克隆和按 `SOURCES.json` 复制，不修改上游代码，不安装第三方项目依赖，也不运行
+第三方 Agent。获取前请确认各上游许可证（见下文）允许你的用途。
 
 ## 许可证与复用提示
 

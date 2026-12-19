@@ -1,0 +1,24 @@
+{
+  "raised": "RuntimeError",
+  "error": "Capability curator failed: path outside Dream workspace: C:\\; path outside Dream workspace: C:\\Users\\KC\\Desktop\\hackflows\\results\\integration-e2e-dream-pi-final2\\dream\\runs\\integration-real-dream\\capability\\workspace\\..",
+  "run": {
+    "status": "failed",
+    "valid": false,
+    "error": "Capability curator failed: path outside Dream workspace: C:\\; path outside Dream workspace: C:\\Users\\KC\\Desktop\\hackflows\\results\\integration-e2e-dream-pi-final2\\dream\\runs\\integration-real-dream\\capability\\workspace\\..",
+    "capability_change": null,
+    "capability_no_change_reason": null,
+    "capability_rejected": null,
+    "live_workspace_preserved": null
+  },
+  "analyzers": [
+    {
+      "ok": true,
+      "error": null,
+      "changed": true,
+      "exit_code": 0
+    }
+  ],
+  "organizer_ok": true,
+  "curator_ok": false,
+  "curator_error": "path outside Dream workspace: C:\\; path outside Dream workspace: C:\\Users\\KC\\Desktop\\hackflows\\results\\integration-e2e-dream-pi-final2\\dream\\runs\\integration-real-dream\\capability\\workspace\\.."
+}

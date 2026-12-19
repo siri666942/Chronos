@@ -1,0 +1,17 @@
+{
+  "config_before": "A866F626EE044962DC73F26A837FFE426D6F56269F505B90674BE174851BE5BB",
+  "command": [
+    "acode-windows-x64.exe",
+    "exec",
+    "-C",
+    "C:\\Users\\KC\\Desktop\\hackflows",
+    "--skip-git-repo-check",
+    "-m",
+    "spark-x2.6",
+    "--sandbox",
+    "read-only",
+    "--json",
+    "<prompt>"
+  ],
+  "runtime_home": "C:\\Users\\KC\\AppData\\Local\\Programs\\AStudio Data\\runtime\\acode-home"
+}

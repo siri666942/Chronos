@@ -1,0 +1,25 @@
+.............C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpn4tenuy8'>
+  _warnings.warn(warn_message, ResourceWarning)
+C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp_2wv2p77'>
+  _warnings.warn(warn_message, ResourceWarning)
+.C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpbj2a2a3x'>
+  _warnings.warn(warn_message, ResourceWarning)
+.C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpoy3yucop'>
+  _warnings.warn(warn_message, ResourceWarning)
+.C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp4f3euz9x'>
+  _warnings.warn(warn_message, ResourceWarning)
+.C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpp81sr5ff'>
+  _warnings.warn(warn_message, ResourceWarning)
+....................C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmptbiblqu4'>
+  _warnings.warn(warn_message, ResourceWarning)
+.C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp3c9xqixa'>
+  _warnings.warn(warn_message, ResourceWarning)
+.C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmpjl4wtuu2'>
+  _warnings.warn(warn_message, ResourceWarning)
+.C:\Users\KC\AppData\Local\Programs\Python\Python312\Lib\tempfile.py:940: ResourceWarning: Implicitly cleaning up <TemporaryDirectory 'C:\\Users\\KC\\AppData\\Local\\Temp\\tmp2lqjikyy'>
+  _warnings.warn(warn_message, ResourceWarning)
+......
+----------------------------------------------------------------------
+Ran 46 tests in 21.342s
+
+OK

@@ -1,0 +1,112 @@
+{
+  "change_id": "session-validation-v0001",
+  "run_id": "session-validation",
+  "version_before": "v0000",
+  "version_after": "v0001",
+  "published_at": "2026-12-18T22:26:22.136891+00:00",
+  "source_sessions": [
+    "validation-session"
+  ],
+  "reason": "Dream capability review and isolated validation",
+  "changes": [
+    {
+      "path": "skills/return-check/SKILL.md",
+      "change_type": "added",
+      "reason": "Validation fixture for on-demand Skill loading",
+      "source": "independent-generation",
+      "source_sessions": [
+        "validation-session"
+      ],
+      "before_sha256": null,
+      "after_sha256": "5cfce92129d216e103d1aeb5c22876da5494de2b72ba75333e27ab130e769ced"
+    },
+    {
+      "path": "tools/price-return/main.py",
+      "change_type": "added",
+      "reason": "Validation fixture for shell Tool invocation",
+      "source": "independent-generation",
+      "source_sessions": [
+        "validation-session"
+      ],
+      "before_sha256": null,
+      "after_sha256": "830abe0e28ae0ee9ccc5fd5e8d3a0e8231419819e1d124a3e45d0974dd25ec44"
+    },
+    {
+      "path": "tools/price-return/tool.json",
+      "change_type": "added",
+      "reason": "Validation fixture for shell Tool invocation",
+      "source": "independent-generation",
+      "source_sessions": [
+        "validation-session"
+      ],
+      "before_sha256": null,
+      "after_sha256": "f69a8c97448b235d3d6f1504e4a03f7420473db2bc3afecf7ebce9db78335aab"
+    }
+  ],
+  "snapshot_before": "C:\\Users\\KC\\Desktop\\hackflows\\results\\capability-iteration-validation\\session-project-5\\versions\\capabilities\\session-validation-before",
+  "snapshot_after": "C:\\Users\\KC\\Desktop\\hackflows\\results\\capability-iteration-validation\\session-project-5\\versions\\capabilities\\session-validation-v0001",
+  "before_fingerprints": {
+    "INDEX.md": "9535e0eddf9fb5ba37323d8f1e7881a43aba41d7859fcad0f09bd25291bbd43a",
+    "state.json": "ba5a34e5d6b4e49885404d849d95556721770edf95cb0f1fc0e332f602123db3",
+    "TOOLS.md": "536fc9e4fc1450d40bd56864e699783a2de631fd89f1b8d70eb34bb4e08f0195"
+  },
+  "after_fingerprints": {
+    "INDEX.md": "e771cd104a6802f516852f440bbb9dd50141dd52d7595962c13e1a8fbc3f2aa5",
+    "skills/return-check/SKILL.md": "5cfce92129d216e103d1aeb5c22876da5494de2b72ba75333e27ab130e769ced",
+    "state.json": "ac1eb2e2349738c594161620a6936310c2eb21a213c70886b4a8223e50c684ba",
+    "tools/price-return/main.py": "830abe0e28ae0ee9ccc5fd5e8d3a0e8231419819e1d124a3e45d0974dd25ec44",
+    "tools/price-return/tool.json": "f69a8c97448b235d3d6f1504e4a03f7420473db2bc3afecf7ebce9db78335aab",
+    "TOOLS.md": "547b4d3cc80a064e8e594ed8837e0e0dac6f3440f5e3872301cbe5c85b7b8465"
+  },
+  "capability_records": [
+    {
+      "name": "price-return",
+      "kind": "tool",
+      "path": "price-return",
+      "action": "create",
+      "reason": "Validation fixture for shell Tool invocation",
+      "origin": "independent-generation",
+      "source_sessions": [
+        "validation-session"
+      ],
+      "before": null,
+      "after": {
+        "kind": "tool",
+        "name": "price-return",
+        "description": "Calculate a decimal close-to-close return from two prices.",
+        "imported_from": null,
+        "path": "price-return",
+        "entry": "price-return/main.py",
+        "manifest": "price-return/tool.json",
+        "pool": "workspace",
+        "command": [
+          "python",
+          "main.py"
+        ],
+        "files": 2
+      }
+    },
+    {
+      "name": "return-check",
+      "kind": "skill",
+      "path": "return-check",
+      "action": "create",
+      "reason": "Validation fixture for on-demand Skill loading",
+      "origin": "independent-generation",
+      "source_sessions": [
+        "validation-session"
+      ],
+      "before": null,
+      "after": {
+        "kind": "skill",
+        "name": "return-check",
+        "description": "Use when a Session needs to calculate a simple close-to-close return.",
+        "imported_from": null,
+        "path": "return-check",
+        "entry": "return-check/SKILL.md",
+        "pool": "workspace",
+        "files": 1
+      }
+    }
+  ]
+}

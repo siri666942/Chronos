@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "snapshot": "C:\\Users\\KC\\Desktop\\hackflows\\results\\capability-iteration-validation\\session-project-4\\versions\\capabilities\\session-validation-v0001",
+  "created_at": "2026-12-18T22:25:38.003053+00:00",
+  "updated_at": "2026-12-18T22:25:38.647143+00:00",
+  "previous_snapshot": "C:\\Users\\KC\\Desktop\\hackflows\\results\\capability-iteration-validation\\session-project-4\\versions\\capabilities\\session-validation-before",
+  "updated_by_run": "session-validation",
+  "changes_file": "C:\\Users\\KC\\Desktop\\hackflows\\results\\capability-iteration-validation\\session-project-4\\dream\\capability-changes\\session-validation-v0001.json"
+}

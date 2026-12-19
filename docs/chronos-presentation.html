@@ -71,6 +71,47 @@ figcaption{font-size:18px;line-height:1.5;color:#6e6e65;margin-top:10px}
 .pipeline-arrow{align-self:center;text-align:center;font-size:43px;color:var(--accent)}
 .dream-source{font-size:16px;line-height:1.35;margin-top:auto;padding-top:10px}
 
+
+/* L2 story: common harness → resource pool → independent curation session → next harness. */
+.harness-intro .lead,.harness-evolve .lead{margin-bottom:23px}
+.harness-base{display:grid;grid-template-columns:330px 1fr;gap:26px;border:1px solid var(--line);background:#f4efe5;border-radius:6px;padding:24px 26px;align-items:center}
+.base-name{padding-right:20px;border-right:1px solid var(--line)}
+.base-name h3{font-family:Georgia,serif;font-size:45px;margin:10px 0 13px}
+.base-name p{font-size:20px;line-height:1.4}
+.base-extension>.label{margin-bottom:15px}
+.harness-components{display:grid;grid-template-columns:.8fr 1fr 1fr;gap:24px}
+.component{border-left:2px solid #b4bdce;padding-left:16px}
+.component h3{font-size:29px;margin:0 0 10px}
+.component p{font-size:21px;line-height:1.45;margin-bottom:7px}
+.component .tiny{font-size:17px}
+.resource-band{display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:25px;margin-top:23px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 5px}
+.resource-heading h3{font-size:31px;margin:6px 0 9px}
+.resource-heading p{font-size:24px;color:var(--muted);line-height:1.35}
+.resource-heading strong{color:var(--ink)}
+.resource-names{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+.resource-names span{font-size:18px;line-height:1.2;color:#535951;background:#f1ece2; border:1px solid #d6cec0;padding:8px 11px;border-radius:3px}
+.harness-evolution{display:grid;grid-template-columns:minmax(0,1fr) 36px minmax(0,1.55fr) 36px minmax(0,1fr);gap:12px;align-items:stretch}
+.harness-state,.curator-panel{padding:20px 21px;border:1px solid var(--line);background:#f2ede3;border-radius:6px;min-width:0}
+.harness-state h3,.curator-panel h3{font-size:31px;margin:8px 0 18px;line-height:1.15}
+.harness-state .label,.curator-panel .label{font-size:16px;margin-bottom:4px;line-height:1.25}
+.harness-state .tiny{font-size:17px;line-height:1.35;display:block;margin-top:16px}
+.state-group{margin:12px 0 14px}
+.state-group>b{font-size:15px;letter-spacing:1px;color:var(--muted);display:block;margin-bottom:6px}
+.state-line{font-size:20px;line-height:1.3;padding:6px 0;border-bottom:1px solid var(--line)}
+.state-line.removed{color:#84746b;text-decoration:line-through;text-decoration-color:#b84938}
+.new-state{border:2px solid #8ba0cf;background:#eef0f5}
+.evo-arrow{display:grid;place-items:center;font-size:39px;color:var(--accent)}
+.curator-panel{background:#f4efe5;border-color:#bd9d83}
+.curator-panel h3{font-size:33px;margin-bottom:10px}
+.curator-panel p{font-size:19px;line-height:1.36;margin-bottom:15px}
+.operation-list{display:flex;flex-direction:column;gap:0;border-top:1px solid var(--line)}
+.operation-list>div{display:grid;grid-template-columns:138px 1fr;gap:6px;padding:9px 0;border-bottom:1px solid var(--line);align-items:start}
+.operation-list b{font-size:18px;font-family:Consolas,monospace;line-height:1.32}
+.operation-list span{font-size:19px;line-height:1.33}
+.curator-foot{font-size:17px;line-height:1.35;color:var(--muted);margin-top:12px}
+.harness-evolve .note{margin-top:17px}
+.harness-evolve .note .tiny{font-size:17px}
+
 </style></head><body>
 <div class="viewport"><main class="deck" id="deck">
 <section class="slide cover">
@@ -125,33 +166,29 @@ figcaption{font-size:18px;line-height:1.5;color:#6e6e65;margin-top:10px}
 <div class="note">证明的是记忆在独立会话间被实际读取、引用和更新；<span class="gold">不是证明策略获得超额收益。</span></div>
 <div class="source">数据溯源：<a href="https://github.com/siri666942/Chronos/blob/main/sessions/trading/trade-20261218-213024-834142-75223323/transcript.txt" target="_blank">Pi 原始会话 transcript.txt</a> · <a href="https://github.com/siri666942/Chronos/blob/main/sessions/trading/trade-20261218-213024-834142-75223323/raw.jsonl" target="_blank">原始事件 raw.jsonl</a> · <a href="https://github.com/siri666942/Chronos/blob/main/memory/current/trade-episode-003.md" target="_blank">更新后的记忆</a> · <a href="https://github.com/siri666942/Chronos/blob/main/docs/evidence/AAPL-memory-iteration.md" target="_blank">完整案例</a></div>
 </section>
-<section class="slide">
-<div class="top"><span class="brand"><i class="mark"></i> CHRONOS</span><span>能力环境 / CONTEXT ENGINEERING</span></div>
-<h2>如果经验能演化，<span class="accent">工具箱为什么不能？</span></h2><p class="lead">Agent 的工作方式除了记忆，还取决于它能调用什么、遵循什么操作规范。</p>
-<div class="row"><div class="panel" style="flex:1"><div class="label">SKILL · 怎么做</div><h3>专业操作规范</h3><p>例如：发现 5 日均线上穿 10 日均线，进一步检查成交量和趋势，不把金叉当作必然上涨的信号。</p></div><div class="panel" style="flex:1"><div class="label">TOOL / MCP · 能做什么</div><h3>确定性计算接口</h3><p>例如：给定价格序列和窗口，直接计算均线；无需每次生成完整计算代码。</p></div><div class="panel" style="flex:1"><div class="label">RESOURCES · 候选资源</div><div class="metric">139</div><p>原始技能条目 · 7 个开源仓库<br>按来源建立索引，不全部预装。</p></div></div>
-<div class="flow" style="margin-top:24px"><div class="panel"><div class="label">Dream 的扩展阶段</div><h3>Capability Curator</h3><p>基于实践证据提出导入、创建、修改或删除</p></div><div class="arrow">→</div><div class="panel"><div class="label">程序化验证</div><h3>候选目录 + 测试</h3><p>检查结构、路径、安全约束；测试失败回滚</p></div><div class="arrow">→</div><div class="panel"><div class="label">下一次会话</div><h3>能力版本发布</h3><p>按需发现并调用新能力，避免重复造轮子</p></div></div>
-<div class="note"><strong>Context Engineering：</strong>让 Agent 在下一次会话中获得更合适的技能与工具，而不是反复生成实现细节。<span class="gold">那么，新能力真的能被后续会话调用吗？</span></div>
-<div class="source"><a href="https://github.com/siri666942/Chronos/blob/main/resources/INDEX.md" target="_blank">资源索引</a> · <a href="https://github.com/siri666942/Chronos/blob/main/src/capability_store.py" target="_blank">能力发布实现</a> · <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank">Anthropic · Context Engineering（2025）</a> · 均线示例仅用于说明机制。</div>
-</section>
 
-<section class="slide">
-<div class="top"><span class="brand"><i class="mark"></i> CHRONOS</span><span>真实运行 / 能力迭代</span></div>
-<h2>第二层：从候选能力到<span class="accent">下一次真实调用</span></h2><p class="lead">我们用一个刻意简单的收益率计算工具，验证完整的能力工程链路。</p>
-<div class="row"><div class="panel" style="flex:.85"><div class="label">验证环境</div><h3>注册 Skill + Tool</h3><pre style="font-size:23px;margin-top:18px">workspace/
-├── skills/
-│   └── return-check/
-│       └── SKILL.md
-└── tools/
-    └── price-return/
-        ├── tool.json
-        └── main.py</pre><div class="tag" style="margin-top:13px">候选 → 测试 → 注册</div></div><div class="panel" style="flex:1.15"><div class="label">真实 Pi 模型会话 · 原始调用摘要</div><div class="terminal"><div class="terminal-head">capability-iteration-validation</div><div class="terminal-body"><pre>read workspace/INDEX.md
-read workspace/TOOLS.md
-read skills/return-check/SKILL.md
-read tools/price-return/tool.json
-<span class="accent">python main.py 100 105</span>
-<span class="accent">{"return": 0.05}</span></pre></div></div><div class="row" style="margin-top:20px"><div style="flex:1"><div class="metric" style="font-size:39px">5%</div><p class="tiny">确定性工具结果</p></div><div style="flex:1"><div class="metric" style="font-size:39px">✓</div><p class="tiny">真实模型成功调用</p></div></div></div></div>
-<div class="note gold">这是有意构造的集成验证，不是市场探索中自然发现的最优工具。真实 Curator 也允许证据不足时不改变任何能力。</div>
-<div class="source"><a href="https://github.com/siri666942/Chronos/blob/main/docs/evidence/capability-iteration-pi.md" target="_blank">能力迭代验证说明</a> · <a href="https://github.com/siri666942/Chronos/blob/main/results/capability-iteration-validation/pi-session-integrated-evidence.json" target="_blank">真实调用 JSON</a></div>
+<section class="slide harness-intro">
+<div class="top"><span class="brand"><i class="mark"></i> CHRONOS</span><span>L2 / 能力环境演化</span></div>
+<h2>如果经验能演化，<span class="accent">工具箱为什么不能？</span></h2>
+<p class="lead">成熟的通用 Agent Harness 已经存在。我们复用它，而不是重新造一个 Agent。</p>
+<div class="harness-base"><div class="base-name"><span class="label">复用通用 Harness</span><h3>Pi / Codex</h3><p>模型会话 · 工具调用 · 文件系统</p></div><div class="base-extension"><span class="label">可配置的工作环境</span><div class="harness-components"><div class="component"><h3>Prompt</h3><p>任务目标与行为约束</p></div><div class="component"><h3>Skill</h3><p>专业工作规范：怎么做</p><span class="tiny">如财务分析、风险检查</span></div><div class="component"><h3>Tool / MCP</h3><p>可调用能力：能做什么</p><span class="tiny">如指标、估值、回测计算</span></div></div></div></div>
+<div class="resource-band"><div class="resource-heading"><div class="label">不是从零开始</div><h3>开源金融能力资源池</h3><p>7 个开源仓库 · <strong>139 个 Skill 目录</strong> · <strong>15 个 Tool 候选条目</strong></p></div><div class="resource-names"><span>Anthropic financial-services</span><span>ai-hedge-fund</span><span>TradingAgents / CN</span><span>dexter</span><span>daily_stock_analysis</span><span>claude-cookbooks</span></div></div>
+<div class="note">专业能力是我们的<strong>起点</strong>，不是最终方案。资源先索引、按需选择，不预先决定哪套策略、Skill 或 Tool 最适合当前任务。</div>
+<div class="source"><a href="https://github.com/siri666942/Chronos/blob/main/resources/INDEX.md" target="_blank">开源资源索引</a> · <a href="https://github.com/siri666942/Chronos/blob/main/resources/SOURCES.json" target="_blank">固定来源与统计</a> · <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents" target="_blank">Anthropic · Context Engineering</a> · 资源为候选，未全部注册；本项目实验使用 Pi。</div>
+</section>
+<section class="slide harness-evolve">
+<div class="top"><span class="brand"><i class="mark"></i> CHRONOS</span><span>L2 / CAPABILITY CURATOR</span></div>
+<h2>Dream 不只整理记忆，<span class="accent">还可以重塑 Harness</span></h2>
+<p class="lead">单独启动一个能力整理会话：不做交易，而是根据历史实践决定工具箱该如何改变。</p>
+<div class="harness-evolution">
+<div class="harness-state"><div class="label">DAY t · Research Session</div><h3>Current Harness</h3><div class="state-group"><b>SKILLS</b><div class="state-line">趋势分析</div></div><div class="state-group"><b>TOOLS</b><div class="state-line">均线计算</div><div class="state-line">重复指标工具</div></div><span class="tiny">输入：历史执行反馈 + 现有能力索引 + 候选资源池</span></div>
+<div class="evo-arrow">→</div>
+<div class="curator-panel"><div class="label">NIGHT · 独立 AGENT SESSION</div><h3>Capability Curator</h3><p>独立 Prompt + 只读检查工具（read / grep）</p><div class="operation-list"><div><b class="accent">＋ CREATE</b><span>新建 Skill / Tool</span></div><div><b class="accent">↗ IMPORT</b><span>导入资源池中的候选能力</span></div><div><b class="gold">~ EDIT</b><span>修改规范或计算实现</span></div><div><b class="red">− REMOVE</b><span>提出删除重复或不适用的能力</span></div></div><div class="curator-foot">输出变更计划，由宿主执行并发布；也可选择不变更。</div></div>
+<div class="evo-arrow">→</div>
+<div class="harness-state new-state"><div class="label">DAY t+1 · Research Session</div><h3>New Harness</h3><div class="state-group"><b>SKILLS</b><div class="state-line"><span class="gold">~</span> 趋势分析（修订）</div><div class="state-line"><span class="accent">＋</span> 风险复核（新增）</div></div><div class="state-group"><b>TOOLS</b><div class="state-line">均线计算（保留）</div><div class="state-line"><span class="accent">＋</span> 成交量指标（导入）</div><div class="state-line removed"><span class="red">−</span> 重复指标工具</div></div></div>
+</div>
+<div class="note"><strong>New Session, New Harness.</strong> 下一次会话不只继承经验，还可能获得不同的 Skill 与 Tool。<span class="tiny">（图示为能力变更示意，不是已观测的自主策略演化。）</span></div>
+<div class="source"><a href="https://github.com/siri666942/Chronos/blob/main/src/dream_runtime.py" target="_blank">Curator 会话实现</a> · <a href="https://github.com/siri666942/Chronos/blob/main/src/capability_store.py" target="_blank">能力操作与发布</a> · <a href="https://github.com/siri666942/Chronos/blob/main/docs/evidence/capability-iteration-pi.md" target="_blank">能力迭代真实验证</a> · 当前直接迭代 Skill 与本地 Tool；MCP 是外部工具的标准接入形式。</div>
 </section>
 <section class="slide">
 <div class="top"><span class="brand"><i class="mark"></i> CHRONOS</span><span>研究方向 / SELF-IMPROVEMENT</span></div>

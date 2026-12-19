@@ -20,6 +20,7 @@ from src.memory_timeline import (
 from src.memory_store import current_dir, ensure_memory
 from src.session_logs import new_trading_session
 from tests.test_capability_iteration import CapabilityFixture, skill_operation
+from tests.fixtures import MARKET_FIXTURE
 from mcp_server import FinanceSession
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,6 +96,15 @@ class MemoryTimelineTests(unittest.TestCase):
     def test_session_known_date_uses_settlement_not_decision_date(self) -> None:
         folder = _session_folder(self.root, "s-1", as_of="2026-07-31", settled="2026-08-03")
         self.assertEqual(session_known_date(folder), "2026-08-03")
+
+    def test_empty_session_memory_has_no_persistent_file(self) -> None:
+        from src.memory_timeline import empty_workspace_memory
+
+        workspace = self.root / "empty"
+        destination = workspace / "memory" / "current"
+        _write(destination / "_index.md", "future")
+        empty_workspace_memory(workspace)
+        self.assertFalse((workspace / "memory").exists())
 
     def test_memory_filtered_by_simulation_date(self) -> None:
         self._dream(
@@ -268,7 +278,7 @@ class DreamOffTests(unittest.TestCase):
         self.agent = RecordingAgent()
         return Experiment(
             run_dir=self.root / run_name,
-            csv_path=ROOT / "data" / "raw" / "AAPL.csv",
+            csv_path=MARKET_FIXTURE,
             symbol="AAPL",
             agent=self.agent,
             use_builtin_mock=True,
@@ -353,7 +363,7 @@ class DreamOffTests(unittest.TestCase):
     def test_default_dream_enabled_false_still_mounts_memory_without_dream(self) -> None:
         experiment = Experiment(
             run_dir=self.root / "run-legacy-default",
-            csv_path=ROOT / "data" / "raw" / "AAPL.csv",
+            csv_path=MARKET_FIXTURE,
             symbol="AAPL",
             agent=MockAgent(),
             use_builtin_mock=True,
@@ -435,7 +445,7 @@ class ReplayIsolationTests(unittest.TestCase):
     def test_restart_from_earlier_date_session_dir_has_no_future_memory(self) -> None:
         experiment = Experiment(
             run_dir=self.root / "replay",
-            csv_path=ROOT / "data" / "raw" / "AAPL.csv",
+            csv_path=MARKET_FIXTURE,
             symbol="AAPL",
             agent=MockAgent(),
             use_builtin_mock=True,
@@ -567,7 +577,7 @@ class CapabilityVisibilityTests(unittest.TestCase):
 
         experiment = Experiment(
             run_dir=self.root / "capability-replay",
-            csv_path=ROOT / "data" / "raw" / "AAPL.csv",
+            csv_path=MARKET_FIXTURE,
             symbol="AAPL",
             agent=MockAgent(),
             use_builtin_mock=True,
@@ -638,7 +648,7 @@ class McpVisibilityTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         data = self.root / "data" / "raw" / "AAPL.csv"
         data.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy2(ROOT / "data" / "raw" / "AAPL.csv", data)
+        shutil.copy2(MARKET_FIXTURE, data)
         ensure_memory(self.root)
 
     def _completed_memory_dream(

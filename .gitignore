@@ -53,5 +53,6 @@ results/**
 !results/integration-final-unittest.txt
 
 # Local tooling
+config/pi.toml
 .DS_Store
 Thumbs.db

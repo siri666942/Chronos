@@ -1,11 +1,12 @@
 from __future__ import annotations
 
 import json
-import os
 import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol
+
+from .config import load_config, pi_command, setting
 
 
 @dataclass
@@ -68,8 +69,8 @@ class PiAgent:
         session_dir: str | Path | None = None,
         memory_enabled: bool = True,
     ) -> None:
-        self.provider = provider or os.environ.get("HACKFLOWS_PI_PROVIDER")
-        self.model = model or os.environ.get("HACKFLOWS_PI_MODEL")
+        self.provider = provider
+        self.model = model
         self.timeout = timeout
         self.cwd = str(cwd or Path.cwd())
         self.project_root = Path(project_root).resolve() if project_root else None
@@ -77,11 +78,14 @@ class PiAgent:
         self.session_dir = Path(session_dir).resolve() if session_dir else None
         self.memory_enabled = memory_enabled
         self.native_session_files: list[Path] = []
+        self.config = load_config(self.project_root or self.cwd)
+        if self.provider is None:
+            self.provider = setting(self.config, "provider", env="HACKFLOWS_PI_PROVIDER")
+        if self.model is None:
+            self.model = setting(self.config, "model", env="HACKFLOWS_PI_MODEL")
 
     def _command(self) -> list[str]:
-        node = os.environ.get("HACKFLOWS_NODE", "node")
-        launcher = Path(os.environ.get("HACKFLOWS_PI_LAUNCHER", r"C:\Users\KC\.pi\agent\bin\pi-launcher.js"))
-        command = [node, str(launcher)]
+        command = pi_command(self.config)
         if self.provider:
             command += ["--provider", self.provider]
         if self.model:

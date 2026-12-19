@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -15,9 +14,7 @@ from src.dream_runtime import LocalDreamRunner  # noqa: E402
 
 def main() -> int:
     """Optional real-model capability review on the project's existing evidence."""
-    provider = os.environ.get("HACKFLOWS_PI_PROVIDER") or "magpie"
-    model = os.environ.get("HACKFLOWS_PI_MODEL") or "ksxc/deepseek-v4.1-flash-1214"
-    runner = LocalDreamRunner(ROOT, provider=provider, model=model, timeout=240)
+    runner = LocalDreamRunner(ROOT, timeout=240)
     run_id = "capability-probe-real"
     run_dir = runner.runs_root / run_id
     if run_dir.exists():

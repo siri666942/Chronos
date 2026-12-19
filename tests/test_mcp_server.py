@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 from mcp_server import FinanceSession, build_server
+from tests.fixtures import ensure_repo_market_data
+
+ensure_repo_market_data()
 
 
 def call(server, name: str, arguments: dict | None = None) -> dict:

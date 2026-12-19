@@ -16,6 +16,7 @@ if str(ROOT) not in sys.path:
 from mcp.server.mcpserver import MCPServer  # noqa: E402
 
 from src.dream_runtime import LocalDreamRunner  # noqa: E402
+from src.config import load_config, setting  # noqa: E402
 from src.market_env import LocalMarket  # noqa: E402
 from src.memory_store import current_dir, ensure_memory, memory_files  # noqa: E402
 from src.memory_timeline import (  # noqa: E402
@@ -37,13 +38,14 @@ class FinanceSession:
         initial_cash: float = 10_000.0,
         history_size: int = 30,
         run_dir: str | Path | None = None,
+        data_dir: str | Path | None = None,
     ) -> None:
         self.root = Path(project_root).resolve()
         self.symbol = symbol.upper()
-        self.data_dir = self.root / "data" / "raw"
+        self.data_dir = Path(data_dir).resolve() if data_dir else self.root / "data" / "raw"
         csv_path = self.data_dir / f"{self.symbol}.csv"
         if not csv_path.is_file():
-            raise ValueError(f"symbol {self.symbol!r} is not present in local data/raw")
+            raise ValueError(f"symbol {self.symbol!r} is not present in {self.data_dir}")
         self.market = LocalMarket(
             csv_path,
             symbol=self.symbol,
@@ -206,11 +208,19 @@ class FinanceSession:
             return result
 
     def _dream_runner(self) -> LocalDreamRunner:
+        config = load_config(self.root)
         return LocalDreamRunner(
             self.root,
-            provider=os.environ.get("HACKFLOWS_PI_PROVIDER") or "magpie",
-            model=os.environ.get("HACKFLOWS_PI_MODEL") or "ksxc/deepseek-v4.1-flash-1214",
-            timeout=int(os.environ.get("HACKFLOWS_DREAM_TIMEOUT", "240")),
+            provider=setting(config, "provider", env="HACKFLOWS_PI_PROVIDER"),
+            model=setting(config, "model", env="HACKFLOWS_PI_MODEL"),
+            timeout=int(
+                setting(
+                    config,
+                    "dream_timeout",
+                    env="HACKFLOWS_DREAM_TIMEOUT",
+                    default=240,
+                )
+            ),
         )
 
 
@@ -282,6 +292,11 @@ def main() -> int:
     parser.add_argument("--initial-cash", type=float, default=float(os.environ.get("HACKFLOWS_MCP_INITIAL_CASH", "10000")))
     parser.add_argument("--history-size", type=int, default=int(os.environ.get("HACKFLOWS_MCP_HISTORY_SIZE", "30")))
     parser.add_argument("--run-dir", default=None)
+    parser.add_argument(
+        "--data-dir",
+        default=os.environ.get("HACKFLOWS_MCP_DATA_DIR"),
+        help="optional local CSV directory (defaults to <project-root>/data/raw)",
+    )
     args = parser.parse_args()
     session = FinanceSession(
         args.project_root,
@@ -290,6 +305,7 @@ def main() -> int:
         initial_cash=args.initial_cash,
         history_size=args.history_size,
         run_dir=args.run_dir,
+        data_dir=args.data_dir,
     )
     print(f"[hackflows-finance] run journal: {session.journal_path}", file=sys.stderr)
     server = build_server(session)

@@ -460,6 +460,8 @@ class CapabilityStore:
             version=next_version,
             snapshot=str(destination),
             previous_snapshot=str(before_dir),
+            snapshot_rel=destination.relative_to(self.root).as_posix(),
+            previous_snapshot_rel=before_dir.relative_to(self.root).as_posix(),
             updated_at=now(),
             updated_by_run=run_id,
         )
@@ -482,6 +484,8 @@ class CapabilityStore:
             "changes": explicit,
             "snapshot_before": str(before_dir),
             "snapshot_after": str(destination),
+            "snapshot_before_rel": before_dir.relative_to(self.root).as_posix(),
+            "snapshot_after_rel": destination.relative_to(self.root).as_posix(),
             "before_fingerprints": before_manifest,
             "after_fingerprints": after_manifest,
         }
@@ -498,17 +502,45 @@ class CapabilityStore:
         # model-only handoff notes so they can never be mistaken for capabilities.
         return record
 
-    def rollback_to(self, version_before: int) -> None:
+    def rollback_to(self, version_before: int, *, run_id: str | None = None) -> None:
         """Restore a previous immutable snapshot without altering any raw logs."""
         target = self.versions
+        suffix = "-before" if version_before == 0 else f"-v{version_before:04d}"
         matches = sorted(
             path
             for path in target.iterdir()
-            if path.is_dir() and path.name.endswith(f"-v{version_before:04d}")
+            if path.is_dir()
+            and path.name.endswith(suffix)
+            and (run_id is None or path.name.startswith(run_id + "-"))
         )
         if not matches:
             raise FileNotFoundError(f"capability snapshot v{version_before:04d} not found")
-        _atomic_replace(matches[-1], self.workspace, self.workspace.parent / ".workspace-rollback")
+        source = matches[-1]
+        staging = self.workspace.parent / ".workspace-rollback"
+        _copy_tree(source, staging)
+        state_path = staging / "state.json"
+        state = read_json(state_path, {}) or {}
+        if version_before == 0:
+            state["version"] = 0
+        old_version = int((read_json(self.workspace / "state.json", {}) or {}).get("version", 0))
+        current_snapshot = (read_json(self.workspace / "state.json", {}) or {}).get(
+            "snapshot_rel"
+        )
+        state.update(
+            **{
+                "version": max(0, old_version - 1)
+                if version_before > 0
+                else 0,
+                "snapshot": current_snapshot,
+                "snapshot_rel": current_snapshot,
+                "previous_snapshot": None,
+                "previous_snapshot_rel": None,
+                "updated_at": now(),
+                "restored_from": source.relative_to(self.root).as_posix(),
+            }
+        )
+        write_json(state_path, state)
+        _atomic_replace(staging, self.workspace, self.workspace.parent / ".workspace-staging")
 
     def visible_for_sessions(
         self,
@@ -736,7 +768,14 @@ def _atomic_replace(source: Path, destination: Path, staging: Path) -> None:
     shutil.copytree(source, staging)
     if destination.exists():
         shutil.rmtree(destination)
-    staging.replace(destination)
+    try:
+        staging.replace(destination)
+    except PermissionError:
+        # Windows can transiently refuse a directory rename (for example when
+        # a scanner holds a handle). Copy the clean tree instead of leaving
+        # a half-published workspace.
+        shutil.copytree(staging, destination, dirs_exist_ok=True)
+        shutil.rmtree(staging)
 
 
 def skill_files(skill_dir: Path) -> list[Path]:
@@ -1014,6 +1053,12 @@ class CapabilityCurator:
             except Exception as exc:
                 self.operations.append({"index": index, "operation": operation, "ok": False, "error": str(exc)})
                 self.rollback_reason = f"operation {index} failed: {exc}"
+        for path in [self.working, *self.working.rglob("*")]:
+            if path.is_symlink():
+                self.rollback_reason = (
+                    "candidate capability workspace contains a symlink: "
+                    + path.relative_to(self.working).as_posix()
+                )
         validation = self.validate_workspace(self.working)
         if validation["ok"]:
             from .dream_runtime import _contains_secret
@@ -1051,7 +1096,7 @@ class CapabilityCurator:
 
     def prepare_for_model(self) -> None:
         """Remove the live index from the model view; the program regenerates it on publish."""
-        for name in ("INDEX.md", "TOOLS.md", "state.json"):
+        for name in ("INDEX.md", "TOOLS.md", "state.json", "provenance.json"):
             path = self.working / name
             if path.is_file():
                 path.unlink()

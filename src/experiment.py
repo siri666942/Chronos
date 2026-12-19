@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import os
 import platform
 import subprocess
 from datetime import datetime, timezone
@@ -18,6 +17,7 @@ from .memory_timeline import (
     visible_index,
 )
 from .capability_store import CapabilityStore
+from .config import pi_command
 from .session_logs import (
     append_native_result,
     events_from_pi_jsonl,
@@ -52,11 +52,7 @@ def _retry_pi_json(
     this second local CLI call only converts the already-made decision into the
     required schema. It does not read memory or market data.
     """
-    node = os.environ.get("HACKFLOWS_NODE", "node")
-    launcher = Path(
-        os.environ.get("HACKFLOWS_PI_LAUNCHER", r"C:\Users\KC\.pi\agent\bin\pi-launcher.js")
-    )
-    command = [node, str(launcher)]
+    command = pi_command(agent.config)
     if agent.provider:
         command += ["--provider", agent.provider]
     if agent.model:
@@ -129,7 +125,9 @@ class Experiment:
     ) -> None:
         self.run_dir = Path(run_dir).resolve()
         self.run_dir.mkdir(parents=True, exist_ok=True)
-        self.project_root = Path(project_root or Path.cwd()).resolve()
+        self.project_root = Path(
+            project_root or Path(__file__).resolve().parents[1]
+        ).resolve()
         if dream_mode != "off":
             ensure_memory(self.project_root)
         self.capability_store = CapabilityStore(self.project_root)

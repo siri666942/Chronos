@@ -14,6 +14,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from .capability_store import CapabilityCurator, CapabilityStore, change_record_text, file_manifest
+from .config import load_config, pi_command, setting
 from .memory_store import (
     current_dir,
     ensure_memory,
@@ -50,11 +51,20 @@ def _write_change_record(project_root: Path, run_dir: Path, record: dict[str, An
     history.write_text(existing.rstrip() + "\n\n" + text, encoding="utf-8")
 
 
-def restore_capability_snapshot(project_root: Path, record: dict[str, Any]) -> None:
+def restore_capability_snapshot(
+    project_root: Path,
+    record: dict[str, Any],
+    *,
+    unavailable_ok: bool = False,
+) -> None:
     from .capability_store import _copy_tree
 
     before = Path(record["snapshot_before"])
+    if record.get("snapshot_before_rel"):
+        before = Path(project_root).resolve() / record["snapshot_before_rel"]
     if not before.is_dir():
+        if unavailable_ok:
+            return
         raise FileNotFoundError(before)
     _copy_tree(before, Path(project_root).resolve() / "workspace")
 
@@ -228,8 +238,13 @@ class LocalDreamRunner:
         timeout: int = 240,
     ) -> None:
         self.root = Path(project_root).resolve()
-        self.provider = provider or os.environ.get("HACKFLOWS_PI_PROVIDER")
-        self.model = model or os.environ.get("HACKFLOWS_PI_MODEL")
+        self.config = load_config(self.root)
+        self.provider = provider
+        self.model = model
+        if self.provider is None:
+            self.provider = setting(self.config, "provider", env="HACKFLOWS_PI_PROVIDER")
+        if self.model is None:
+            self.model = setting(self.config, "model", env="HACKFLOWS_PI_MODEL")
         self.timeout = timeout
         self.dream_root = self.root / "dream"
         self.prompts = Path(prompts_dir).resolve() if prompts_dir else self.dream_root / "prompts"
@@ -343,6 +358,10 @@ class LocalDreamRunner:
             "valid": False,
             "error": None,
         }
+        capability: dict[str, Any] = {
+            "publish": None,
+            "curator": {},
+        }
         _write_json(run_dir / "run.json", run_state)
         try:
             analyzer_prompt = (self.prompts / "analyzer_system.md").read_text(encoding="utf-8")
@@ -388,25 +407,76 @@ class LocalDreamRunner:
                         or analyzer.get("session_id"),
                     }
                 )
-            capability = self._run_capability_curator(
-                cwd=cwd,
-                run_dir=run_dir,
-                memory_source=working_memory,
-                observations=observations,
-                pending=pending,
-            )
-            run_state["capability_curator"] = capability["curator"]
+            capability: dict[str, Any] = {
+                "ok": False,
+                "curator": {},
+                "validation": None,
+                "publish": None,
+                "no_change_reason": None,
+                "error": None,
+            }
+            try:
+                capability = self._run_capability_curator(
+                    cwd=cwd,
+                    run_dir=run_dir,
+                    memory_source=working_memory,
+                    observations=observations,
+                    pending=pending,
+                )
+            except Exception as exc:
+                capability = {
+                    "ok": False,
+                    "curator": {
+                        "ok": False,
+                        "error": f"capability stage exception: {exc!r}",
+                    },
+                    "validation": None,
+                    "publish": None,
+                    "no_change_reason": None,
+                    "error": f"capability stage exception: {exc!r}",
+                    "rejected_candidate": False,
+                    "live_workspace_preserved": True,
+                }
+            curator_record = capability["curator"]
+            curator_instance = curator_record.pop("_curator", None)
+            plan = curator_record.pop("plan", None)
+            run_state["capability_curator"] = curator_record
             _write_json(run_dir / "run.json", run_state)
-            if capability.get("rejected_candidate"):
+            if not capability["ok"]:
+                # Capability curation is an optional second layer. A malformed
+                # model response or an ordinary validation failure must not
+                # discard a separately validated first-layer Memory result.
+                # Security violations still fail closed below.
+                apply = curator_record.get("apply") or {}
+                if curator_record.get("audit_errors") or apply.get(
+                    "security_violation"
+                ) or curator_record.get("security_violation"):
+                    raise RuntimeError(f"Capability curator security check failed: {capability['error']}")
+                if capability.get("rejected_candidate") or not curator_record.get("ok") or not capability["ok"]:
+                    self._write_rejected_capability_attempt(
+                        run_dir, pending, curator_instance, curator_record, plan, apply
+                    )
                 run_state["capability_rejected"] = True
                 run_state["live_workspace_preserved"] = True
                 run_state["capability_rejection_reason"] = capability["error"]
-            elif not capability["ok"]:
-                raise RuntimeError(f"Capability curator failed: {capability['error']}")
+            memory_metadata = {
+                "status": (
+                    "rejected"
+                    if not capability["ok"]
+                    else "published"
+                    if capability.get("publish") is not None
+                    else "no_change"
+                ),
+                "error": capability["error"],
+            }
             validation = self._validate_project(
                 run_dir, working_memory, working_tx, pending, organizer.get("report", {})
             )
             validation["capabilities"] = capability["validation"]
+            if not capability["ok"]:
+                validation["capabilities"] = memory_metadata
+            elif capability["validation"] is None:
+                validation["capabilities"] = memory_metadata
             run_state["validation"] = validation
             if not validation["ok"]:
                 raise RuntimeError("Dream memory validation failed: " + "; ".join(validation["errors"]))
@@ -421,8 +491,12 @@ class LocalDreamRunner:
                 # Memory and capabilities are published independently; restore
                 # both projections when the final memory read-back check fails.
                 restore_store(self.root, snapshot_before)
-                if change_record is not None:
-                    restore_capability_snapshot(self.root, change_record)
+                if change_record is not None or capability.get("publish"):
+                    restore_capability_snapshot(
+                        self.root,
+                        change_record or capability["publish"],
+                        unavailable_ok=True,
+                    )
                 raise RuntimeError("Dream promotion verification failed; restored pre-run memory")
             run_state["valid"] = True
         except Exception as exc:
@@ -431,8 +505,15 @@ class LocalDreamRunner:
             run_state["traceback"] = traceback.format_exc()
             try:
                 restore_store(self.root, snapshot_before)
-                if run_state.get("capability_change") is not None:
-                    restore_capability_snapshot(self.root, run_state["capability_change"])
+                change = run_state.get("capability_change")
+                if change is not None:
+                    restore_capability_snapshot(self.root, change, unavailable_ok=True)
+                    capability_record = change
+                elif capability.get("publish"):
+                    capability_record = capability["publish"]
+                    restore_capability_snapshot(
+                        self.root, capability_record, unavailable_ok=True
+                    )
             except Exception as restore_exc:
                 run_state["restore_error"] = str(restore_exc)
             _write_json(run_dir / "run.json", run_state)
@@ -515,11 +596,7 @@ class LocalDreamRunner:
         tools: list[str] | None = None,
         resume_file: Path | None = None,
     ) -> list[str]:
-        node = os.environ.get("HACKFLOWS_NODE", "node")
-        launcher = Path(
-            os.environ.get("HACKFLOWS_PI_LAUNCHER", r"C:\Users\KC\.pi\agent\bin\pi-launcher.js")
-        )
-        command = [node, str(launcher)]
+        command = pi_command(self.config)
         if self.provider:
             command += ["--provider", self.provider]
         if self.model:
@@ -866,11 +943,7 @@ class LocalDreamRunner:
             },
             ensure_ascii=False,
         )
-        node = os.environ.get("HACKFLOWS_NODE", "node")
-        launcher = Path(
-            os.environ.get("HACKFLOWS_PI_LAUNCHER", r"C:\Users\KC\.pi\agent\bin\pi-launcher.js")
-        )
-        command = [node, str(launcher)]
+        command = pi_command(self.config)
         if self.provider:
             command += ["--provider", self.provider]
         if self.model:
@@ -1325,7 +1398,7 @@ class LocalDreamRunner:
                 observed={
                     "exit_code": completed.returncode,
                     "handoff_files": curator.handoff_files(),
-                    "audit_errors": _audit_pi_session(native_dir, curator.working),
+            "audit_errors": [*audit_errors, *_audit_pi_session(native_dir, curator.working)],
                 },
                 schema_instruction=(
                     '{"actions": {"inspected": [], "no_change_reason": "optional"}, '
@@ -1351,8 +1424,12 @@ class LocalDreamRunner:
             "ok": completed.returncode == 0 and plan is not None and not audit_errors,
             "error": None,
         }
-        if audit_errors:
-            result["error"] = "; ".join(sorted(set(audit_errors)))[:1500]
+        candidate_audit_errors = _audit_pi_session(native_dir, curator.working)
+        all_audit_errors = sorted(set([*audit_errors, *candidate_audit_errors]))
+        if all_audit_errors:
+            result["error"] = "; ".join(all_audit_errors)[:1500]
+            result["audit_errors"] = all_audit_errors
+            result["ok"] = False
         elif completed.returncode != 0:
             result["error"] = raw[:500]
         elif plan is None:
@@ -1360,7 +1437,7 @@ class LocalDreamRunner:
         if not result["ok"]:
             return {
                 "ok": False,
-                "curator": result,
+                "curator": {**result, "_curator": curator},
                 "validation": None,
                 "publish": None,
                 "no_change_reason": None,
@@ -1369,14 +1446,22 @@ class LocalDreamRunner:
         # pi only observed handoff text in its candidate workspace; apply the plan with the program.
         try:
             applied = curator.apply(plan)
-        except ValueError as exc:
+        except Exception as exc:
             return {
                 "ok": False,
-                "curator": {**result, "apply_error": str(exc)},
+                "curator": {
+                    **result,
+                    "apply_error": str(exc),
+                    "security_violation": isinstance(exc, ValueError),
+                    "_curator": curator,
+                    "plan": plan,
+                },
                 "validation": {"ok": False, "errors": [str(exc)], "capabilities": []},
                 "publish": None,
                 "no_change_reason": None,
                 "error": str(exc),
+                "rejected_candidate": isinstance(exc, ValueError),
+                "live_workspace_preserved": True,
             }
         validation = applied["validation"]
         if not applied["ok"]:
@@ -1390,7 +1475,7 @@ class LocalDreamRunner:
             )
             return {
                 "ok": False,
-                "curator": {**result, "apply": applied},
+                "curator": {**result, "apply": applied, "_curator": curator, "plan": plan},
                 "validation": validation,
                 "publish": None,
                 "no_change_reason": None,
@@ -1455,7 +1540,26 @@ class LocalDreamRunner:
                 "error": "all capability operations failed",
             }
         source_sessions = [session["session_id"] for session in pending]
-        record = curator.publish(source_sessions=source_sessions)
+        try:
+            record = curator.publish(source_sessions=source_sessions)
+        except Exception as exc:
+            return {
+                "ok": False,
+                "curator": {
+                    **result,
+                    "apply": applied,
+                    "_curator": curator,
+                    "plan": plan,
+                    "publish_error": str(exc),
+                    "security_violation": isinstance(exc, ValueError),
+                },
+                "validation": validation,
+                "publish": None,
+                "no_change_reason": None,
+                "error": str(exc),
+                "rejected_candidate": True,
+                "live_workspace_preserved": True,
+            }
         no_change = None
         if record is None:
             no_change = str(plan.get("actions", {}).get("no_change_reason") or "no capability changes proposed")
@@ -1483,9 +1587,12 @@ class LocalDreamRunner:
                 "run_id": run_dir.name,
                 "rejected_at": _now(),
                 "live_workspace_preserved": True,
-                "version_before": curator.store.version_id(),
+                "version_before": curator.store.version_id() if curator is not None else None,
                 "source_sessions": [session["session_id"] for session in pending],
-                "reasons": applied.get("validation", {}).get("errors", []),
+                "reasons": (
+                    applied.get("validation", {}).get("errors", [])
+                    or ([result.get("error")] if result.get("error") else [])
+                ),
                 "operations": applied.get("operations", []),
                 "validation": applied.get("validation", {}),
                 "plan": plan,

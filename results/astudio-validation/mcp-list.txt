@@ -1,0 +1,2 @@
+Name               Command                                                 Args                                                                                                                            Env  Cwd  Status   Auth       
+hackflows-finance  C:\Users\KC\Desktop\hackflows\.venv\Scripts\python.exe  C:\Users\KC\Desktop\hackflows\mcp_server.py --project-root C:\Users\KC\Desktop\hackflows --symbol AAPL --start-date 2026-08-03  -    -    enabled  Unsupported

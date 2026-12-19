@@ -1,0 +1,2 @@
+/init
+After loading project instructions, this is a minimal interoperability check. Use only the hackflows-finance MCP tools. Call market_status, account_status, memory_index, and memory_read with name research-protocol.md. Do not use web search, browser, 同花顺, 企查查, real trading, or external data. Do not place trades or modify any files. Reply briefly with observed date, account portfolio value, and memory index title.

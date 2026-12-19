@@ -1,0 +1,15 @@
+{
+  "finished_at": "2026-12-18T21:31:04.182812+00:00",
+  "symbol": "AAPL",
+  "decisions": 1,
+  "initial_value": 10000.0,
+  "final_value": 10017.655027810486,
+  "total_return": 0.001765502781048589,
+  "final_date": "2026-08-06",
+  "dreams": 0,
+  "successful_dreams": 0,
+  "backends": [
+    "pi"
+  ],
+  "dream_mode": "local"
+}

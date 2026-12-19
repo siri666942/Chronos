@@ -1,0 +1,35 @@
+{
+  "requested_sessions": [
+    {
+      "session_id": "legacy-pi-episode-001",
+      "observation": {
+        "session_id": "legacy-pi-episode-001",
+        "as_of_date": "2026-07-31",
+        "symbol": "AAPL",
+        "kind": "trading_decision_imported_legacy",
+        "note": "See the frozen session transcript for the evidence."
+      }
+    },
+    {
+      "session_id": "legacy-pi-episode-002",
+      "observation": {
+        "session_id": "legacy-pi-episode-002",
+        "as_of_date": "2026-08-03",
+        "symbol": "AAPL",
+        "kind": "trading_decision_imported_legacy",
+        "note": "See the frozen session transcript for the evidence."
+      }
+    },
+    {
+      "session_id": "trade-20261218-213024-834142-75223323",
+      "observation": {
+        "session_id": "trade-20261218-213024-834142-75223323",
+        "as_of_date": "2026-08-05",
+        "symbol": "AAPL",
+        "kind": "trading_decision",
+        "note": "See the frozen session transcript for the evidence."
+      }
+    }
+  ],
+  "note": "Observations are optional model suggestions and are untrusted evidence."
+}

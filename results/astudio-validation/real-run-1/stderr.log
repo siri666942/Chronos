@@ -1,0 +1,4 @@
+Reading additional input from stdin...
+2026-12-18T22:12:25.918982Z  WARN codex_core_plugins::manager: failed to warm featured plugin ids cache error=remote featured plugin request to https://astronstudio-api-volces-prod.xf-yun.com/plugins-hub/plugins/featured failed with status 401 Unauthorized: {"message":"Unauthorized"}
+2026-12-18T22:12:25.968800Z ERROR codex_models_manager::manager: failed to refresh available models: unexpected status 401 Unauthorized: {"message":"Unauthorized"}, url: https://astronstudio-api-volces-prod.xf-yun.com/api/v1/model-manager/models
+Error: thread/start: thread/start failed: error creating thread: unexpected status 401 Unauthorized: {"message":"Unauthorized"}, url: https://astronstudio-api-volces-prod.xf-yun.com/api/v1/model-manager/models (code -32603), data: {"code":"modelCatalogSyncFailed","domain":"model","retryable":false,"details":null}

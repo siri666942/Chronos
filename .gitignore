@@ -9,23 +9,48 @@ resources/repos/
 resources/skills/
 resources/tools/
 data/raw/*.csv
+**/data/raw/*.csv
 
-# Runtime state and generated evidence
+# Runtime state and generated evidence: the broad rules below exclude all of
+# these directories, and the explicit negations select the curated, reviewable
+# experimental assets that are committed.
 sessions/
+!sessions/
+sessions/*/
+!sessions/trading/
+!sessions/trading/trade-20261218-213024-834142-75223323/
+!sessions/trading/legacy-pi-episode-001/
+!sessions/trading/legacy-pi-episode-002/
+
 dream/runs/
-dream/capability-changes/
+!dream/runs/
+dream/runs/*/
+!dream/runs/dream-20261218-213129-149081/
+!dream/runs/capability-probe-real/
+
 memory/snapshots/
+!memory/snapshots/
+memory/snapshots/*/
+!memory/snapshots/dream-20261218-213129-149081-before/
+!memory/snapshots/dream-20261218-213129-149081-after/
+
 versions/capabilities/
+dream/capability-changes/
+
 results/**
-!results/integration-final-unittest.txt
+!results/pi-run/
+!results/pi-run/**
+!results/post-dream-pi-final/
+!results/post-dream-pi-final/**
+!results/integration-e2e-dream-pi-final2/
+!results/integration-e2e-dream-pi-final2/**
+!results/capability-iteration-validation/
+!results/capability-iteration-validation/**
+!results/astudio-validation/
+!results/astudio-validation/**
 !results/integration-memory-off-pi/
 !results/integration-memory-off-pi/**
-!results/capability-iteration-validation/
-!results/capability-iteration-validation/pi-session-integrated-evidence.json
-!results/astudio-validation/
-!results/astudio-validation/mcp-stdio-integration/
-!results/astudio-validation/mcp-stdio-integration/**
-!results/astudio-validation/REPORT.md
+!results/integration-final-unittest.txt
 
 # Local tooling
 .DS_Store
